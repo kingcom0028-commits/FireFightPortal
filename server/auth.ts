@@ -34,7 +34,7 @@ export function setupAuth(app: Express) {
   const PostgresSessionStore = connectPg(session);
 
   const sessionSettings: session.SessionOptions = {
-    secret: process.env.SESSION_SECRET!,
+    secret: process.env.SESSION_SECRET || "fallback-secret-key-for-development",
     resave: false,
     saveUninitialized: false,
     store: new PostgresSessionStore({
@@ -43,8 +43,9 @@ export function setupAuth(app: Express) {
     }),
     cookie: {
       maxAge: 30 * 24 * 60 * 60 * 1000, // 30 days
-      secure: process.env.NODE_ENV === "production",
+      secure: false, // Always false in development
       httpOnly: true,
+      sameSite: 'lax'
     },
   };
 
@@ -167,10 +168,22 @@ export function setupAuth(app: Express) {
           console.error("Login session error:", err);
           return res.status(500).json({ message: "Login failed" });
         }
-        console.log("User logged in successfully:", user.email);
-        console.log("Session ID:", req.sessionID);
-        console.log("Session user:", req.user);
-        res.json(user);
+        
+        // Ensure session is saved before responding
+        req.session.save((saveErr) => {
+          if (saveErr) {
+            console.error("Session save error:", saveErr);
+            return res.status(500).json({ message: "Session save failed" });
+          }
+          
+          console.log("User logged in successfully:", user.email);
+          console.log("Session ID:", req.sessionID);
+          console.log("Session user:", req.user);
+          
+          // Return user without sensitive data
+          const { password, ...userWithoutPassword } = user;
+          res.json(userWithoutPassword);
+        });
       });
     })(req, res, next);
   });

@@ -33,6 +33,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   } = useQuery<SelectUser | undefined, Error>({
     queryKey: ["/api/user"],
     queryFn: getQueryFn({ on401: "returnNull" }),
+    retry: 1,
+    refetchOnWindowFocus: false,
+    staleTime: 5 * 60 * 1000, // 5 minutes
   });
 
   const loginMutation = useMutation({
@@ -45,19 +48,20 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     },
     onSuccess: (user: SelectUser) => {
       queryClient.setQueryData(["/api/user"], user);
+      
+      // Invalidate all queries to refresh the app state
+      queryClient.invalidateQueries();
+      
       toast({
         title: `Welcome back${user.role === "admin" ? ", Admin" : ""}!`,
         description: `Login successful${user.role === "admin" ? " - Redirecting to admin panel" : ""}`,
       });
       
-      // Force a query invalidation to ensure user data is fresh
-      queryClient.invalidateQueries({ queryKey: ["/api/user"] });
-      
       // Redirect admin users to admin panel after login
       if (user.role === "admin") {
         setTimeout(() => {
           window.location.href = "/admin";
-        }, 1000);
+        }, 500);
       }
     },
     onError: (error: Error) => {
