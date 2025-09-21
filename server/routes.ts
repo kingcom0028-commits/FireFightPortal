@@ -300,6 +300,98 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Create sample tournament data
+  app.post("/api/create-sample-data", async (req, res) => {
+    if (!req.isAuthenticated() || req.user?.role !== "admin") {
+      return res.sendStatus(403);
+    }
+
+    try {
+      const sampleTournaments = [
+        {
+          name: "Fire Fight Championship",
+          mode: "Squad",
+          map: "Bermuda",
+          entryFee: "50",
+          prizePool: "5000",
+          maxTeams: 32,
+          startTime: new Date(Date.now() + 2 * 60 * 60 * 1000), // 2 hours from now
+          status: "scheduled",
+          rules: "Standard Free Fire rules apply. No hacks or cheats allowed.",
+          createdBy: req.user.id
+        },
+        {
+          name: "Clash Royale",
+          mode: "Solo",
+          map: "Kalahari",
+          entryFee: "25",
+          prizePool: "2000",
+          maxTeams: 50,
+          startTime: new Date(Date.now() + 30 * 60 * 1000), // 30 minutes from now
+          status: "scheduled",
+          rules: "Solo battle royale. Survive to win!",
+          createdBy: req.user.id
+        },
+        {
+          name: "Duo Masters",
+          mode: "Duo",
+          map: "Purgatory",
+          entryFee: "75",
+          prizePool: "8000",
+          maxTeams: 25,
+          startTime: new Date(Date.now() - 30 * 60 * 1000), // Started 30 minutes ago
+          status: "live",
+          rules: "Duo teams only. Coordinate with your partner!",
+          createdBy: req.user.id
+        },
+        {
+          name: "Elite Squad Battle",
+          mode: "Squad",
+          map: "Bermuda",
+          entryFee: "100",
+          prizePool: "15000",
+          maxTeams: 20,
+          startTime: new Date(Date.now() + 24 * 60 * 60 * 1000), // Tomorrow
+          status: "scheduled",
+          rules: "Elite tier tournament. Must have minimum 10 wins.",
+          createdBy: req.user.id
+        },
+        {
+          name: "Weekly Showdown",
+          mode: "Squad",
+          map: "Kalahari",
+          entryFee: "30",
+          prizePool: "3000",
+          maxTeams: 40,
+          startTime: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000), // 2 days ago
+          status: "completed",
+          rules: "Weekly tournament for all skill levels.",
+          createdBy: req.user.id
+        },
+        {
+          name: "Midnight Mayhem",
+          mode: "Solo",
+          map: "Purgatory",
+          entryFee: "40",
+          prizePool: "4000",
+          maxTeams: 60,
+          startTime: new Date(Date.now() + 6 * 60 * 60 * 1000), // 6 hours from now
+          status: "scheduled",
+          rules: "Late night tournament. Show your skills in the dark!",
+          createdBy: req.user.id
+        }
+      ];
+
+      for (const tournament of sampleTournaments) {
+        await storage.createTournament(tournament);
+      }
+
+      res.json({ message: "Sample tournament data created successfully", count: sampleTournaments.length });
+    } catch (error: any) {
+      res.status(500).json({ message: error.message });
+    }
+  });
+
   // Admin routes
   app.get("/api/admin/stats", async (req, res) => {
     if (!req.isAuthenticated() || req.user?.role !== "admin") {

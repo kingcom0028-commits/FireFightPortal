@@ -238,13 +238,40 @@ export default function TournamentsManagement() {
               Create and manage all tournaments
             </p>
           </div>
-          <Dialog open={showCreateModal} onOpenChange={setShowCreateModal}>
-            <DialogTrigger asChild>
-              <Button className="bg-gradient-to-r from-primary to-accent">
-                <Plus className="w-4 h-4 mr-2" />
-                Create Tournament
-              </Button>
-            </DialogTrigger>
+          <div className="flex gap-2">
+            <Button 
+              variant="outline"
+              onClick={async () => {
+                try {
+                  const response = await fetch("/api/create-sample-data", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" }
+                  });
+                  if (response.ok) {
+                    toast({
+                      title: "Sample Data Created",
+                      description: "Sample tournaments have been added successfully",
+                    });
+                    queryClient.invalidateQueries({ queryKey: ["/api/tournaments"] });
+                  }
+                } catch (error) {
+                  toast({
+                    title: "Error",
+                    description: "Failed to create sample data",
+                    variant: "destructive",
+                  });
+                }
+              }}
+            >
+              Add Sample Data
+            </Button>
+            <Dialog open={showCreateModal} onOpenChange={setShowCreateModal}>
+              <DialogTrigger asChild>
+                <Button className="bg-gradient-to-r from-primary to-accent">
+                  <Plus className="w-4 h-4 mr-2" />
+                  Create Tournament
+                </Button>
+              </DialogTrigger>
             <DialogContent className="max-w-2xl">
               <DialogHeader>
                 <DialogTitle>Create New Tournament</DialogTitle>
@@ -255,6 +282,7 @@ export default function TournamentsManagement() {
               <CreateTournamentForm />
             </DialogContent>
           </Dialog>
+          </div>
         </div>
 
         {/* Stats Cards */}

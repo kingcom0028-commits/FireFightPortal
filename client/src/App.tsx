@@ -9,6 +9,8 @@ import NotFound from "@/pages/not-found";
 import AuthPage from "@/pages/auth-page";
 import HomePage from "@/pages/home-page";
 import TournamentsPage from "@/pages/tournaments-page";
+import TournamentDetailsPage from "@/pages/tournament-details-page";
+import MyTournamentsPage from "@/pages/my-tournaments-page";
 import TeamsPage from "@/pages/teams-page";
 import LeaderboardPage from "@/pages/leaderboard-page";
 import ProfilePage from "@/pages/profile-page";
@@ -24,6 +26,8 @@ function Router() {
       <Route path="/auth" component={AuthPage} />
       <ProtectedRoute path="/" component={HomePage} />
       <ProtectedRoute path="/tournaments" component={TournamentsPage} />
+      <ProtectedRoute path="/tournaments/:id" component={TournamentDetailsPage} />
+      <ProtectedRoute path="/my-tournaments" component={MyTournamentsPage} />
       <ProtectedRoute path="/teams" component={TeamsPage} />
       <ProtectedRoute path="/leaderboard" component={LeaderboardPage} />
       <ProtectedRoute path="/profile" component={ProfilePage} />
