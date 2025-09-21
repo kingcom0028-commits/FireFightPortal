@@ -39,14 +39,18 @@ export function setupAuth(app: Express) {
     saveUninitialized: false,
     store: new PostgresSessionStore({
       pool,
-      createTableIfMissing: true
+      createTableIfMissing: true,
+      tableName: 'session'
     }),
     cookie: {
       maxAge: 30 * 24 * 60 * 60 * 1000, // 30 days
-      secure: false, // Always false in development
+      secure: false,
       httpOnly: true,
-      sameSite: 'lax'
+      sameSite: 'lax',
+      domain: undefined // Let the browser handle the domain
     },
+    name: 'firefight.session', // Custom session name
+    rolling: true, // Refresh session on each request
   };
 
   app.set("trust proxy", 1);
@@ -169,20 +173,36 @@ export function setupAuth(app: Express) {
           return res.status(500).json({ message: "Login failed" });
         }
         
-        // Ensure session is saved before responding
-        req.session.save((saveErr) => {
-          if (saveErr) {
-            console.error("Session save error:", saveErr);
-            return res.status(500).json({ message: "Session save failed" });
+        // Force session regeneration to ensure clean state
+        req.session.regenerate((regenErr) => {
+          if (regenErr) {
+            console.error("Session regeneration error:", regenErr);
+            return res.status(500).json({ message: "Session regeneration failed" });
           }
           
-          console.log("User logged in successfully:", user.email);
-          console.log("Session ID:", req.sessionID);
-          console.log("Session user:", req.user);
-          
-          // Return user without sensitive data
-          const { password, ...userWithoutPassword } = user;
-          res.json(userWithoutPassword);
+          // Re-login user after session regeneration
+          req.logIn(user, (loginErr) => {
+            if (loginErr) {
+              console.error("Re-login error after regeneration:", loginErr);
+              return res.status(500).json({ message: "Re-login failed" });
+            }
+            
+            // Save the session
+            req.session.save((saveErr) => {
+              if (saveErr) {
+                console.error("Session save error:", saveErr);
+                return res.status(500).json({ message: "Session save failed" });
+              }
+              
+              console.log("User logged in successfully:", user.email);
+              console.log("New Session ID:", req.sessionID);
+              console.log("Session user:", req.user);
+              
+              // Return user without sensitive data
+              const { password, ...userWithoutPassword } = user;
+              res.json(userWithoutPassword);
+            });
+          });
         });
       });
     })(req, res, next);

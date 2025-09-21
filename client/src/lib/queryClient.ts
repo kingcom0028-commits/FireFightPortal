@@ -10,36 +10,45 @@ async function throwIfResNotOk(res: Response) {
 export async function apiRequest(
   method: string,
   url: string,
-  data?: unknown | undefined,
+  body?: any
 ): Promise<Response> {
-  const res = await fetch(url, {
+  const config: RequestInit = {
     method,
-    headers: data ? { "Content-Type": "application/json" } : {},
-    body: data ? JSON.stringify(data) : undefined,
-    credentials: "include",
-  });
+    headers: {
+      "Content-Type": "application/json",
+    },
+    credentials: "include", // Always include cookies for session persistence
+  };
 
-  await throwIfResNotOk(res);
-  return res;
+  if (body) {
+    config.body = JSON.stringify(body);
+  }
+
+  const response = await fetch(url, config);
+  return response;
 }
 
 type UnauthorizedBehavior = "returnNull" | "throw";
-export const getQueryFn: <T>(options: {
-  on401: UnauthorizedBehavior;
-}) => QueryFunction<T> =
-  ({ on401: unauthorizedBehavior }) =>
-  async ({ queryKey }) => {
-    const res = await fetch(queryKey.join("/") as string, {
-      credentials: "include",
+export const getQueryFn = ({ on401 }: { on401?: "returnNull" | "throw" }) => {
+  return async ({ queryKey }: { queryKey: string[] }) => {
+    const response = await fetch(queryKey[0], {
+      credentials: "include", // Include cookies for authentication
     });
 
-    if (unauthorizedBehavior === "returnNull" && res.status === 401) {
-      return null;
+    if (response.status === 401) {
+      if (on401 === "returnNull") {
+        return null;
+      }
+      throw new Error("Unauthorized");
     }
 
-    await throwIfResNotOk(res);
-    return await res.json();
+    if (!response.ok) {
+      throw new Error("Network response was not ok");
+    }
+
+    return response.json();
   };
+};
 
 export const queryClient = new QueryClient({
   defaultOptions: {

@@ -40,9 +40,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const loginMutation = useMutation({
     mutationFn: async (credentials: LoginData) => {
-      const res = await apiRequest("POST", "/api/login", credentials);
+      const res = await fetch("/api/login", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        credentials: "include", // Include cookies
+        body: JSON.stringify(credentials),
+      });
+      
       if (!res.ok) {
-        throw new Error("Login failed");
+        const errorData = await res.json();
+        throw new Error(errorData.message || "Login failed");
       }
       return await res.json();
     },
