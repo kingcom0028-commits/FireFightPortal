@@ -1,0 +1,140 @@
+Create a full-stack responsive website named "Fire Fight" for Free Fire tournaments with two separate portals: User Portal and Admin Portal. The website must be fully dynamic, with complete user flows, admin flows, and all features needed for a real-money tournament platform. Use modern technologies like React/Next.js for frontend, Node.js/Express for backend, and MongoDB/PostgreSQL for database. Include authentication, wallet, payments, dynamic tournaments, leaderboards, and notifications.
+
+---
+
+## 1. User Portal Features
+1. **Home Page**
+   - Hero slider for featured tournaments.
+   - Quick join buttons for live tournaments.
+   - Top players and leaderboard preview.
+   - Responsive footer with social links.
+
+2. **Tournament Listing**
+   - Grid/list view of tournaments with filter by:
+     - Game mode
+     - Entry fee
+     - Prize pool
+     - Date
+   - Search bar for tournaments.
+
+3. **Tournament Details**
+   - Tournament info: Name, prize pool, mode, map, rules.
+   - Join button integrated with wallet/payment.
+   - Registered teams and players list.
+   - Past winners display.
+
+4. **User Dashboard / My Matches**
+   - Upcoming matches, match status: Scheduled, Live, Completed.
+   - Player stats, history, and achievements.
+
+5. **Wallet & Transactions**
+   - Add/Withdraw funds.
+   - Transaction history.
+   - Payment integration (UPI, PayTM, Stripe, Razorpay).
+
+6. **Profile**
+   - Edit profile (name, Game ID, profile pic).
+   - Referral links & rewards.
+   - Display rank, points, and achievements.
+
+7. **Leaderboard**
+   - Filter by tournament type and global/friends.
+   - Highlight top players and teams.
+
+---
+
+## 2. Admin Portal Features
+1. **Admin Dashboard**
+   - Quick stats: Total tournaments, active users, revenue, top teams.
+   - Recent transactions & registrations.
+   - Dynamic notifications.
+
+2. **Tournament Management**
+   - Create/Edit/Delete tournaments.
+   - Set entry fee, prize pool, mode, map, date & time.
+   - Manage registered teams/players.
+   - Generate match room codes.
+
+3. **User Management**
+   - List all users/teams.
+   - Edit user details.
+   - Ban/unban users.
+   - Wallet and transaction management.
+
+4. **Team Management**
+   - Approve/reject team registrations.
+   - View players in each team.
+   - Assign team roles dynamically.
+
+5. **Wallet & Payments**
+   - Track all deposits, withdrawals, and refunds.
+   - Manual adjustment of balances.
+   - Payment gateway management.
+
+6. **Leaderboard & Reports**
+   - Update leaderboard results.
+   - Generate daily/weekly/monthly reports.
+   - Track revenue, user activity, and tournament performance.
+
+---
+
+## 3. Core Functionalities
+- Authentication: Signup/Login/Logout for users and admin.
+- Role-based access: User vs Admin.
+- Responsive design: Mobile and desktop friendly.
+- Dynamic tournament flow:
+  - Users can join tournaments.
+  - Admin can manage tournaments and teams.
+  - Automatic leaderboard update after matches.
+- Wallet system with real transactions.
+- Notification system for users:
+  - Tournament start reminders.
+  - Match results.
+- Profile management for users and teams.
+- Error handling and security best practices.
+
+---
+
+## 4. Database Schema Suggestions
+**Users:** id, name, email, password, gameId, walletBalance, profilePic, tournamentsJoined, achievements.  
+**Teams:** id, name, logo, players[], captain, tournamentId.  
+**Tournaments:** id, name, entryFee, prizePool, date, map, mode, teams[], status.  
+**Transactions:** id, userId, type, amount, status, date.  
+**Leaderboard:** tournamentId, teamId, points, rank.  
+**Notifications:** id, userId, message, type, read, date.  
+
+---
+
+## 5. Frontend Requirements
+- React/Next.js with Tailwind CSS or Material UI.
+- Dynamic components for tournaments, leaderboards, wallet.
+- Forms for payments, profile edit, team creation.
+- Modals for join, payment, and alerts.
+- Charts for admin dashboard stats (revenue, active users).
+
+## 6. Backend Requirements
+- Node.js/Express REST API or GraphQL.
+- CRUD APIs for users, tournaments, teams, wallet.
+- Role-based access control (JWT / sessions).
+- Payment gateway integration.
+- Real-time updates for leaderboard & notifications (WebSockets or polling).
+
+---
+
+## 6. Additional Features
+- Dark/light mode toggle.
+- Mobile-friendly design.
+- Dynamic role assignment for teams (Captain, Fragger, Sniper, Medic, Scout, Flex).
+- Admin dashboard charts and analytics.
+- Optional: Chat system for team communication.
+- SEO friendly pages.
+
+---
+
+**Instruction for AI:**
+Generate full-stack code with:
+- Frontend React components for all pages and flows.
+- Backend API code with database models.
+- Authentication & role-based access control.
+- Dynamic features: leaderboard, tournaments, wallet, notifications.
+- Full responsive design, modular, scalable, and maintainable.

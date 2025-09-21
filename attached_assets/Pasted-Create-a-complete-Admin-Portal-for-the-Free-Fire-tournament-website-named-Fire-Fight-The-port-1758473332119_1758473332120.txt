@@ -1,0 +1,148 @@
+Create a complete **Admin Portal** for the Free Fire tournament website named "Fire Fight". The portal must include **all pages, components, dynamic flows, and full control features**. Use **React/Next.js** for frontend and **Node.js/Express** for backend with MongoDB/PostgreSQL. Include **authentication, role-based access (admin only), CRUD operations, dashboards, tournament management, user management, wallet & payment management, leaderboard management, and reporting**.
+
+---
+
+## **1. Admin Authentication**
+- Login / Logout
+- Role-based access control (admin only)
+- Password reset via email
+- JWT or session-based authentication
+
+---
+
+## **2. Admin Dashboard**
+- Overview of key stats:
+  - Total tournaments (Scheduled, Live, Completed)
+  - Total registered users and active teams
+  - Total revenue and payouts
+  - Upcoming matches
+- Recent transactions and tournament registrations
+- Quick action buttons:
+  - Create Tournament
+  - Manage Users
+  - Manage Teams
+- Graphs/Charts:
+  - Revenue over time
+  - User growth
+  - Tournament participation trends
+
+---
+
+## **3. Tournament Management**
+- Create / Edit / Delete tournaments
+- Set:
+  - Name, mode, map
+  - Entry fee, prize pool
+  - Date & time
+  - Max teams and max players per team
+- Manage registered teams and players dynamically
+- Generate room codes for matches
+- Status management: Scheduled, Live, Completed
+- Optional: Import/export tournament data
+
+---
+
+## **4. User Management**
+- List all users and teams
+- Edit user information
+- Ban / unban users
+- Track wallet balance
+- View user tournament history
+- Search/filter users by:
+  - Name, game ID, email, status
+
+---
+
+## **5. Team Management**
+- List all teams
+- Approve / reject team registrations
+- Edit team details
+- Manage players inside teams
+- Assign or change player roles dynamically
+- Display team stats and achievements
+
+---
+
+## **6. Wallet & Payments**
+- View all transactions (Add funds, Withdraw, Tournament entries)
+- Approve / reject withdrawals
+- Manual adjustment of balances
+- Payment gateway integration
+- Transaction search and filters
+- Real-time updates of wallet balances
+
+---
+
+## **7. Leaderboard Management**
+- View global and tournament-specific leaderboard
+- Update or verify points and rankings
+- Highlight top teams and players
+- Reset or archive leaderboard for new tournaments
+
+---
+
+## **8. Reports & Analytics**
+- Daily / weekly / monthly reports:
+  - Revenue
+  - Tournament participation
+  - User activity
+  - Team performance
+- Export reports to CSV / PDF
+- Charts and graphs for easy visualization
+
+---
+
+## **9. Notifications Management**
+- Send system-wide notifications to users or specific tournaments
+- Notification types: info, success, warning
+- Track read/unread status
+- Schedule notifications for tournament start or results
+
+---
+
+## **10. Frontend Requirements**
+- React/Next.js with Tailwind CSS or Material UI
+- Dashboard layout with sidebar and top nav
+- Responsive design (desktop and tablet first)
+- Dynamic components:
+  - Tournament card
+  - User card
+  - Team card
+  - Transaction table
+  - Charts for revenue, users, and participation
+- Modals for create/edit/delete actions
+- Confirmation dialogs for critical actions (delete, ban, payout)
+
+---
+
+## **11. Backend Requirements**
+- Node.js / Express REST API or GraphQL
+- CRUD APIs for:
+  - Users
+  - Teams
+  - Tournaments
+  - Wallet / Transactions
+  - Leaderboard
+  - Notifications
+- Role-based access (admin only)
+- Real-time updates for leaderboard and wallet
+- Secure payment integration
+- Logging for admin actions
+
+---
+
+## **12. Database Schema (Admin-focused)**
+**Users:** id, name, email, password, gameId, profilePic, walletBalance, tournamentsJoined[], achievements[], referralCode, notifications[]  
+**Teams:** id, name, logo, tournamentId, players[{ userId, role, invitationStatus }], maxPlayers:6  
+**Tournaments:** id, name, mode, map, entryFee, prizePool, date, status, registeredTeams[]  
+**Transactions:** id, userId, type:Add Funds|Withdraw|Tournament Entry, amount, status:Pending|Completed|Failed, date  
+**Leaderboard:** tournamentId, teamId, points, rank  
+**Notifications:** id, userId, message, type:info|success|warning, read:boolean, date  
+
+---
+
+**Instructions for AI:**
+- Generate full **frontend code** for all admin pages and dynamic flows: Dashboard → Tournament Management → User Management → Team Management → Wallet → Leaderboard → Reports → Notifications
+- Generate **backend APIs** with full CRUD, role-based access, real-time updates, and payment integration
+- Implement **dynamic modals, forms, and tables** for all management tasks
+- Fully responsive, interactive, and modular code ready for production

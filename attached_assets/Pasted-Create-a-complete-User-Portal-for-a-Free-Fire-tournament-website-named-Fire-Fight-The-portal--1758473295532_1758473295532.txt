@@ -1,0 +1,205 @@
+Create a complete **User Portal** for a Free Fire tournament website named "Fire Fight". The portal must include **all pages, components, modals, popups, and dynamic flows** for users, using React/Next.js for frontend and Node.js/Express for backend with MongoDB/PostgreSQL. The system should be fully dynamic and interactive, including authentication, team management, tournaments, payments, wallet, leaderboard, profile, and notifications.
+
+---
+
+## **1. Home Page**
+- Hero slider for featured tournaments
+- Quick access buttons: Join Live Tournament, Create Team, Wallet, Leaderboard
+- Featured tournaments section with **Tournament Cards**
+- Upcoming tournaments section
+- User stats widget (total wins, balance, rank)
+- Footer with social links, contact, and support
+- Responsive design for mobile and desktop
+
+---
+
+## **2. Tournament Pages**
+### **2.1 Tournament Listing Page**
+- Grid/List view of tournaments
+- Each **Tournament Card** includes:
+  - Name, mode, map
+  - Entry fee and prize pool
+  - Status: Scheduled, Live, Completed
+  - Join button (opens Join Tournament modal)
+- Filters: Game mode, entry fee, prize pool, date
+- Search bar for tournaments
+
+### **2.2 Tournament Details Page**
+- Tournament info: Name, mode, map, rules, prize pool
+- Registered teams and players list
+- Countdown timer to tournament start
+- **Join Tournament Button** triggers **Join Tournament Modal**
+- Past winners display
+- Real-time updates for participant list
+
+### **2.3 Join Tournament Modal / Payment Modal**
+- Shows entry fee, wallet balance, and payment options
+- Option to pay via wallet or payment gateway (UPI, Stripe, Razorpay, PayTM)
+- Confirm / Cancel buttons
+- On successful payment, generate **room code** and redirect to **Game Room page**
+- Dynamic error handling for insufficient funds or failed payment
+
+---
+
+## **3. Game Room Page**
+- Display room code and match info
+- Show teammates and roles
+- Live match countdown
+- Optional: Live stats/scoreboard
+- After match completion, automatically update **leaderboard** and wallet with winnings
+
+---
+
+## **4. Team Management**
+### **4.1 Team Page**
+- Display all teams user belongs to
+- Team cards with:
+  - Logo, team name, tournament participated, total wins
+  - Team members with role icons
+  - Edit / Delete / Invite buttons
+
+### **4.2 Create Team Modal**
+- Input: Team name, logo, game, tagline (optional)
+- Add players (opens Add Player Modal)
+- Max 6 players per team
+- Save / Cancel buttons
+
+### **4.3 Add Player Modal**
+- Input: Player name, profile pic, game ID, role (Captain, Fragger, Sniper, Medic, Scout, Flex)
+- Edit/Delete icons per player in team card
+- Invitation status: Pending / Accepted / Rejected
+
+### **4.4 Team Card Model**
+- Shows team info dynamically
+- Player grid with profile pic, role, game ID
+- Edit/Delete/Invite icons
+- Optional: Highlight key player role (e.g., Captain)
+
+---
+
+## **5. Leaderboard Page**
+- Global and tournament-specific leaderboard
+- Filter by game mode, tournament, or date
+- Highlight top teams and players
+- Display user’s current rank
+- Dynamic points and ranking updates
+
+---
+
+## **6. Profile & Wallet**
+### **6.1 Profile Page**
+- View and edit personal info: Name, Game ID, email, profile picture
+- Display stats: Rank, achievements, total wins
+- Referral system with unique link
+- Optional: Connect multiple game accounts
+
+### **6.2 Wallet Page**
+- Show wallet balance
+- Add funds via payment gateway
+- Withdraw funds
+- Transaction history table: date, type, amount, status
+- Dynamic error handling for failed transactions
+
+---
+
+## **7. Notifications**
+- Show system messages, tournament reminders, match results, wallet updates
+- Mark notifications as read/unread
+- Optional: real-time updates via WebSockets or polling
+
+---
+
+## **8. Frontend Requirements**
+- React/Next.js with Tailwind CSS or Material UI
+- Responsive mobile-first design
+- Dynamic components:
+  - Tournament Card
+  - Player Card
+  - Team Card
+  - Join Tournament Modal
+  - Payment Modal
+  - Add Player Modal
+- Charts for stats (optional)
+- Smooth modals and popups for interactions
+
+---
+
+## **9. Backend Requirements**
+- Node.js / Express REST API or GraphQL
+- CRUD APIs for:
+  - Users, Teams, Players
+  - Tournaments
+  - Wallet / Transactions
+  - Leaderboard
+  - Notifications
+- Authentication & role-based access
+- Payment gateway integration
+- Real-time updates for leaderboard, tournament participants, notifications
+
+---
+
+## **10. Database Schema**
+**Users:**
+{
+id, name, email, password, gameId, profilePic, walletBalance, tournamentsJoined[], achievements[], referralCode, notifications[]
+}
+
+makefile
+Copy code
+
+**Teams:**
+{
+id, name, logo, tournamentId, players[{ userId, role, invitationStatus }], maxPlayers:6
+}
+
+markdown
+Copy code
+
+**Players (inside team):**
+{
+id, name, gameId, profilePic, role, invitationStatus
+}
+
+makefile
+Copy code
+
+**Tournaments:**
+{
+id, name, mode, map, entryFee, prizePool, date, status:Scheduled|Live|Completed, registeredTeams[]
+}
+
+makefile
+Copy code
+
+**Transactions:**
+{
+id, userId, type:Add Funds|Withdraw|Tournament Entry, amount, status:Pending|Completed|Failed, date
+}
+
+makefile
+Copy code
+
+**Leaderboard:**
+{
+tournamentId, teamId, points, rank
+}
+
+makefile
+Copy code
+
+**Notifications:**
+{
+id, userId, message, type:info|success|warning, read:boolean, date
+}
+
+sql
+Copy code
+
+---
+
+**Instructions for AI:**
+- Generate **full frontend code** for all user pages and dynamic flows: Home → Tournament → Join/Payment → Game Room → Team → Leaderboard → Profile → Wallet → Notifications
+- Generate **backend API code** with full CRUD, dynamic updates, authentication, and payment handling
+- Implement dynamic **modals and popups** for join tournament, payment, create team, add player
+- Fully responsive and interactive
+- Modular, maintainable, and ready for production
