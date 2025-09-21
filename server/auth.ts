@@ -32,14 +32,14 @@ async function comparePasswords(supplied: string, stored: string) {
 
 export function setupAuth(app: Express) {
   const PostgresSessionStore = connectPg(session);
-  
+
   const sessionSettings: session.SessionOptions = {
     secret: process.env.SESSION_SECRET!,
     resave: false,
     saveUninitialized: false,
-    store: new PostgresSessionStore({ 
-      pool, 
-      createTableIfMissing: true 
+    store: new PostgresSessionStore({
+      pool,
+      createTableIfMissing: true
     }),
     cookie: {
       maxAge: 30 * 24 * 60 * 60 * 1000, // 30 days
@@ -70,20 +70,27 @@ export function setupAuth(app: Express) {
     ),
   );
 
-  passport.serializeUser((user, done) => done(null, user.id));
+  passport.serializeUser((user: Express.User, done) => {
+    console.log('Serializing user:', user.id);
+    done(null, user.id);
+  });
+
   passport.deserializeUser(async (id: string, done) => {
     try {
+      console.log('Deserializing user ID:', id);
       const user = await storage.getUser(id);
+      console.log('Found user:', user ? user.email : 'null');
       done(null, user);
     } catch (error) {
-      done(error);
+      console.error('Error deserializing user:', error);
+      done(error, null);
     }
   });
 
   app.post("/api/register", async (req, res, next) => {
     try {
       const { email, username, password, gameId } = req.body;
-      
+
       const existingUser = await storage.getUserByEmail(email);
       if (existingUser) {
         return res.status(400).json({ message: "Email already exists" });
@@ -95,10 +102,10 @@ export function setupAuth(app: Express) {
       }
 
       const hashedPassword = await hashPassword(password);
-      
+
       // Check if this should be an admin user (for specific admin emails)
       const isAdmin = email === "admin@firefight.com" || email.includes("admin@");
-      
+
       const user = await storage.createUser({
         email,
         username,
@@ -121,7 +128,7 @@ export function setupAuth(app: Express) {
   app.post("/api/create-admin", async (req, res) => {
     try {
       const { email = "admin@firefight.com", username = "admin", password = "admin123" } = req.body;
-      
+
       const existingUser = await storage.getUserByEmail(email);
       if (existingUser) {
         return res.status(400).json({ message: "Admin user already exists" });
@@ -143,8 +150,29 @@ export function setupAuth(app: Express) {
     }
   });
 
-  app.post("/api/login", passport.authenticate("local"), (req, res) => {
-    res.status(200).json(req.user);
+  // Login route
+  app.post("/api/login", (req, res, next) => {
+    passport.authenticate("local", (err: any, user: any, info: any) => {
+      if (err) {
+        console.error("Authentication error:", err);
+        return res.status(500).json({ message: "Authentication error" });
+      }
+      if (!user) {
+        console.log("Login failed - no user:", info?.message);
+        return res.status(401).json({ message: info?.message || "Invalid credentials" });
+      }
+
+      req.logIn(user, (err) => {
+        if (err) {
+          console.error("Login session error:", err);
+          return res.status(500).json({ message: "Login failed" });
+        }
+        console.log("User logged in successfully:", user.email);
+        console.log("Session ID:", req.sessionID);
+        console.log("Session user:", req.user);
+        res.json(user);
+      });
+    })(req, res, next);
   });
 
   app.post("/api/logout", (req, res, next) => {
@@ -154,8 +182,17 @@ export function setupAuth(app: Express) {
     });
   });
 
+  // Get current user
   app.get("/api/user", (req, res) => {
-    if (!req.isAuthenticated()) return res.sendStatus(401);
-    res.json(req.user);
+    console.log("GET /api/user - Session ID:", req.sessionID);
+    console.log("GET /api/user - Authenticated:", req.isAuthenticated());
+    console.log("GET /api/user - User:", req.user);
+    console.log("GET /api/user - Session:", req.session);
+
+    if (req.isAuthenticated() && req.user) {
+      res.json(req.user);
+    } else {
+      res.status(401).json({ message: "Not authenticated" });
+    }
   });
 }
