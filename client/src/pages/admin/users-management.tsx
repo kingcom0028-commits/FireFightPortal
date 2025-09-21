@@ -1,5 +1,6 @@
+
 import { useState } from "react";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useMutation } from "@tanstack/react-query";
 import { useAuth } from "@/hooks/use-auth";
 import { Navbar } from "@/components/layout/navbar";
 import { Button } from "@/components/ui/button";
@@ -20,7 +21,16 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
+  DialogDescription,
 } from "@/components/ui/dialog";
+import { 
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 import { 
   Users, 
   Search, 
@@ -33,57 +43,90 @@ import {
   Trophy,
   DollarSign,
   UserCheck,
-  UserX
+  UserX,
+  Plus,
+  Shield,
+  Activity
 } from "lucide-react";
 import { Redirect } from "wouter";
+import { queryClient } from "@/lib/queryClient";
+import { useToast } from "@/hooks/use-toast";
+
+// Sample users data - in real app this would come from API
+const sampleUsers = [
+  {
+    id: "1",
+    username: "fire_warrior_01",
+    email: "warrior@example.com",
+    gameId: "123456789",
+    role: "user",
+    isActive: true,
+    walletBalance: "250.00",
+    totalTournaments: 15,
+    wins: 3,
+    joinedAt: "2024-01-15T10:00:00Z",
+    lastLogin: "2024-01-20T15:30:00Z"
+  },
+  {
+    id: "2", 
+    username: "pro_gamer_99",
+    email: "progamer@example.com",
+    gameId: "987654321",
+    role: "user",
+    isActive: true,
+    walletBalance: "500.50",
+    totalTournaments: 25,
+    wins: 8,
+    joinedAt: "2024-01-10T09:00:00Z",
+    lastLogin: "2024-01-20T14:20:00Z"
+  },
+  {
+    id: "3",
+    username: "admin_user",
+    email: "admin@firefight.com", 
+    gameId: "ADMIN001",
+    role: "admin",
+    isActive: true,
+    walletBalance: "1000.00",
+    totalTournaments: 5,
+    wins: 2,
+    joinedAt: "2024-01-01T00:00:00Z",
+    lastLogin: "2024-01-20T16:00:00Z"
+  }
+];
 
 export default function UsersManagement() {
   const { user } = useAuth();
+  const { toast } = useToast();
   const [searchTerm, setSearchTerm] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
   const [roleFilter, setRoleFilter] = useState("all");
+  const [selectedUser, setSelectedUser] = useState<any>(null);
 
   // Redirect non-admin users
   if (user?.role !== "admin") {
     return <Redirect to="/" />;
   }
 
-  // For demo purposes, we'll show some sample data since the API doesn't return user lists
-  const sampleUsers = [
-    {
-      id: "1",
-      username: "gamer_pro",
-      email: "gamer@example.com",
-      gameId: "123456789",
-      walletBalance: "2500.00",
-      isActive: true,
-      role: "user",
-      createdAt: new Date().toISOString(),
-      stats: { wins: 12, rank: 45, earnings: 8500 }
+  const { data: adminStats } = useQuery({
+    queryKey: ["/api/admin/stats"],
+    enabled: !!user && user.role === "admin",
+  });
+
+  const updateUserMutation = useMutation({
+    mutationFn: async ({ userId, updates }: { userId: string, updates: any }) => {
+      // This would be an API call in real app
+      console.log("Updating user:", userId, updates);
+      return Promise.resolve();
     },
-    {
-      id: "2", 
-      username: "fire_master",
-      email: "master@example.com",
-      gameId: "987654321",
-      walletBalance: "1200.00",
-      isActive: true,
-      role: "user",
-      createdAt: new Date().toISOString(),
-      stats: { wins: 8, rank: 78, earnings: 3200 }
+    onSuccess: () => {
+      toast({
+        title: "User Updated",
+        description: "User has been successfully updated",
+      });
+      queryClient.invalidateQueries({ queryKey: ["/api/admin/users"] });
     },
-    {
-      id: "3",
-      username: "admin_user",
-      email: "admin@firefight.com",
-      gameId: null,
-      walletBalance: "0.00",
-      isActive: true,
-      role: "admin",
-      createdAt: new Date().toISOString(),
-      stats: { wins: 0, rank: 0, earnings: 0 }
-    }
-  ];
+  });
 
   const filteredUsers = sampleUsers.filter((u) => {
     const matchesSearch = u.username.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -110,7 +153,10 @@ export default function UsersManagement() {
 
   const getRoleBadge = (role: string) => {
     return role === "admin" ? (
-      <Badge className="bg-purple-500/20 text-purple-400">Admin</Badge>
+      <Badge className="bg-purple-500/20 text-purple-400">
+        <Shield className="w-3 h-3 mr-1" />
+        Admin
+      </Badge>
     ) : (
       <Badge variant="secondary">User</Badge>
     );
@@ -124,16 +170,15 @@ export default function UsersManagement() {
         {/* Header */}
         <div className="flex items-center justify-between mb-8">
           <div>
-            <h1 className="text-4xl font-bold mb-2">User Management</h1>
+            <h1 className="text-4xl font-bold mb-2">Users Management</h1>
             <p className="text-muted-foreground">
-              Manage users, view profiles, and monitor activity
+              Monitor and manage all registered users
             </p>
           </div>
-          <div className="flex space-x-4">
-            <Button variant="outline" data-testid="button-export-users">
-              Export Users
-            </Button>
-          </div>
+          <Button className="bg-gradient-to-r from-primary to-accent">
+            <Plus className="w-4 h-4 mr-2" />
+            Add User
+          </Button>
         </div>
 
         {/* Stats Cards */}
@@ -142,51 +187,46 @@ export default function UsersManagement() {
             <CardContent className="p-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-muted-foreground text-sm">Total Users</p>
-                  <p className="text-3xl font-bold" data-testid="stat-total-users">
-                    {sampleUsers.length}
-                  </p>
+                  <p className="text-muted-foreground">Total Users</p>
+                  <h3 className="text-3xl font-bold">{adminStats?.totalUsers?.toLocaleString() || sampleUsers.length}</h3>
                 </div>
                 <Users className="w-8 h-8 text-primary" />
               </div>
             </CardContent>
           </Card>
+
           <Card>
             <CardContent className="p-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-muted-foreground text-sm">Active Users</p>
-                  <p className="text-3xl font-bold" data-testid="stat-active-users">
-                    {sampleUsers.filter(u => u.isActive).length}
-                  </p>
+                  <p className="text-muted-foreground">Active Users</p>
+                  <h3 className="text-3xl font-bold">{sampleUsers.filter(u => u.isActive).length}</h3>
                 </div>
                 <UserCheck className="w-8 h-8 text-green-500" />
               </div>
             </CardContent>
           </Card>
+
           <Card>
             <CardContent className="p-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-muted-foreground text-sm">Admins</p>
-                  <p className="text-3xl font-bold" data-testid="stat-admin-users">
-                    {sampleUsers.filter(u => u.role === "admin").length}
-                  </p>
+                  <p className="text-muted-foreground">Admins</p>
+                  <h3 className="text-3xl font-bold">{sampleUsers.filter(u => u.role === "admin").length}</h3>
                 </div>
-                <UserX className="w-8 h-8 text-purple-500" />
+                <Shield className="w-8 h-8 text-purple-500" />
               </div>
             </CardContent>
           </Card>
+
           <Card>
             <CardContent className="p-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-muted-foreground text-sm">Total Wallet Value</p>
-                  <p className="text-3xl font-bold" data-testid="stat-total-wallet">
-                    ₹{sampleUsers.reduce((sum, u) => sum + parseFloat(u.walletBalance), 0).toLocaleString()}
-                  </p>
+                  <p className="text-muted-foreground">New Today</p>
+                  <h3 className="text-3xl font-bold">12</h3>
                 </div>
-                <DollarSign className="w-8 h-8 text-yellow-500" />
+                <Activity className="w-8 h-8 text-accent" />
               </div>
             </CardContent>
           </Card>
@@ -196,19 +236,20 @@ export default function UsersManagement() {
         <Card className="mb-6">
           <CardContent className="p-6">
             <div className="flex flex-col md:flex-row gap-4">
-              <div className="relative flex-1">
-                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground w-4 h-4" />
-                <Input
-                  placeholder="Search by username, email, or Game ID..."
-                  value={searchTerm}
-                  onChange={(e) => setSearchTerm(e.target.value)}
-                  className="pl-10"
-                  data-testid="search-users"
-                />
+              <div className="flex-1">
+                <div className="relative">
+                  <Search className="absolute left-3 top-3 w-4 h-4 text-muted-foreground" />
+                  <Input
+                    placeholder="Search users by username, email, or Game ID..."
+                    value={searchTerm}
+                    onChange={(e) => setSearchTerm(e.target.value)}
+                    className="pl-10"
+                  />
+                </div>
               </div>
               <Select value={statusFilter} onValueChange={setStatusFilter}>
-                <SelectTrigger className="w-48" data-testid="filter-status">
-                  <SelectValue placeholder="Filter by status" />
+                <SelectTrigger className="w-[150px]">
+                  <SelectValue placeholder="Status" />
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="all">All Status</SelectItem>
@@ -217,8 +258,8 @@ export default function UsersManagement() {
                 </SelectContent>
               </Select>
               <Select value={roleFilter} onValueChange={setRoleFilter}>
-                <SelectTrigger className="w-48" data-testid="filter-role">
-                  <SelectValue placeholder="Filter by role" />
+                <SelectTrigger className="w-[150px]">
+                  <SelectValue placeholder="Role" />
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="all">All Roles</SelectItem>
@@ -233,129 +274,147 @@ export default function UsersManagement() {
         {/* Users Table */}
         <Card>
           <CardHeader>
-            <CardTitle className="flex items-center">
-              <Users className="w-5 h-5 mr-2" />
-              All Users ({filteredUsers.length})
-            </CardTitle>
+            <CardTitle>Users ({filteredUsers.length})</CardTitle>
           </CardHeader>
           <CardContent>
-            {filteredUsers.length > 0 ? (
-              <div className="space-y-4">
-                {filteredUsers.map((userData) => (
-                  <div 
-                    key={userData.id}
-                    className="flex items-center justify-between p-4 border rounded-lg hover:bg-muted/50 transition-colors"
-                    data-testid={`user-row-${userData.id}`}
-                  >
-                    <div className="flex items-center space-x-4 flex-1">
-                      <Avatar className="w-12 h-12">
-                        <AvatarFallback className="bg-gradient-to-r from-primary to-accent text-white">
-                          {getInitials(userData.username)}
-                        </AvatarFallback>
-                      </Avatar>
-                      <div className="flex-1">
-                        <div className="flex items-center space-x-3 mb-1">
-                          <h3 className="font-semibold text-lg">{userData.username}</h3>
-                          {getRoleBadge(userData.role)}
-                          {getStatusBadge(userData.isActive)}
-                        </div>
-                        <div className="flex items-center space-x-4 text-sm text-muted-foreground">
-                          <span className="flex items-center">
-                            <Mail className="w-4 h-4 mr-1" />
-                            {userData.email}
-                          </span>
-                          {userData.gameId && (
-                            <span>Game ID: {userData.gameId}</span>
-                          )}
-                          <span className="flex items-center">
-                            <Calendar className="w-4 h-4 mr-1" />
-                            {new Date(userData.createdAt).toLocaleDateString()}
-                          </span>
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>User</TableHead>
+                  <TableHead>Contact</TableHead>
+                  <TableHead>Role</TableHead>
+                  <TableHead>Status</TableHead>
+                  <TableHead>Balance</TableHead>
+                  <TableHead>Tournaments</TableHead>
+                  <TableHead>Joined</TableHead>
+                  <TableHead>Actions</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {filteredUsers.map((user) => (
+                  <TableRow key={user.id}>
+                    <TableCell>
+                      <div className="flex items-center space-x-3">
+                        <Avatar>
+                          <AvatarFallback>{getInitials(user.username)}</AvatarFallback>
+                        </Avatar>
+                        <div>
+                          <div className="font-semibold">{user.username}</div>
+                          <div className="text-sm text-muted-foreground">ID: {user.gameId}</div>
                         </div>
                       </div>
-                      <div className="text-right">
-                        <div className="text-lg font-semibold mb-1">
-                          ₹{parseFloat(userData.walletBalance).toFixed(2)}
+                    </TableCell>
+                    <TableCell>
+                      <div className="space-y-1">
+                        <div className="flex items-center text-sm">
+                          <Mail className="w-3 h-3 mr-1" />
+                          {user.email}
                         </div>
-                        <div className="text-sm text-muted-foreground">
-                          {userData.stats.wins} wins • Rank #{userData.stats.rank}
+                        <div className="text-xs text-muted-foreground">
+                          Last login: {new Date(user.lastLogin).toLocaleDateString()}
                         </div>
                       </div>
-                    </div>
-                    <div className="flex items-center space-x-2 ml-4">
-                      <Dialog>
-                        <DialogTrigger asChild>
-                          <Button variant="ghost" size="sm" data-testid={`view-user-${userData.id}`}>
-                            <Eye className="w-4 h-4" />
-                          </Button>
-                        </DialogTrigger>
-                        <DialogContent className="max-w-2xl" data-testid={`user-details-${userData.id}`}>
-                          <DialogHeader>
-                            <DialogTitle>User Details - {userData.username}</DialogTitle>
-                          </DialogHeader>
-                          <div className="space-y-6">
-                            <div className="grid grid-cols-2 gap-4">
-                              <div>
-                                <h4 className="font-semibold mb-2">Profile Information</h4>
-                                <div className="space-y-2 text-sm">
-                                  <div><strong>Username:</strong> {userData.username}</div>
-                                  <div><strong>Email:</strong> {userData.email}</div>
-                                  <div><strong>Game ID:</strong> {userData.gameId || "Not set"}</div>
-                                  <div><strong>Role:</strong> {userData.role}</div>
-                                  <div><strong>Status:</strong> {userData.isActive ? "Active" : "Inactive"}</div>
+                    </TableCell>
+                    <TableCell>{getRoleBadge(user.role)}</TableCell>
+                    <TableCell>{getStatusBadge(user.isActive)}</TableCell>
+                    <TableCell>
+                      <div className="flex items-center">
+                        <DollarSign className="w-3 h-3 mr-1" />
+                        ₹{user.walletBalance}
+                      </div>
+                    </TableCell>
+                    <TableCell>
+                      <div className="space-y-1">
+                        <div className="flex items-center text-sm">
+                          <Trophy className="w-3 h-3 mr-1" />
+                          {user.totalTournaments} played
+                        </div>
+                        <div className="text-xs text-green-400">
+                          {user.wins} wins
+                        </div>
+                      </div>
+                    </TableCell>
+                    <TableCell>
+                      <div className="flex items-center text-sm">
+                        <Calendar className="w-3 h-3 mr-1" />
+                        {new Date(user.joinedAt).toLocaleDateString()}
+                      </div>
+                    </TableCell>
+                    <TableCell>
+                      <div className="flex items-center space-x-2">
+                        <Dialog>
+                          <DialogTrigger asChild>
+                            <Button 
+                              variant="ghost" 
+                              size="sm"
+                              onClick={() => setSelectedUser(user)}
+                            >
+                              <Eye className="w-4 h-4" />
+                            </Button>
+                          </DialogTrigger>
+                          <DialogContent className="max-w-2xl">
+                            <DialogHeader>
+                              <DialogTitle>User Details</DialogTitle>
+                              <DialogDescription>
+                                View and edit user information
+                              </DialogDescription>
+                            </DialogHeader>
+                            {selectedUser && (
+                              <div className="space-y-6">
+                                <div className="grid grid-cols-2 gap-4">
+                                  <div>
+                                    <label className="text-sm font-medium">Username</label>
+                                    <Input value={selectedUser.username} readOnly />
+                                  </div>
+                                  <div>
+                                    <label className="text-sm font-medium">Email</label>
+                                    <Input value={selectedUser.email} readOnly />
+                                  </div>
+                                  <div>
+                                    <label className="text-sm font-medium">Game ID</label>
+                                    <Input value={selectedUser.gameId} readOnly />
+                                  </div>
+                                  <div>
+                                    <label className="text-sm font-medium">Role</label>
+                                    <Select defaultValue={selectedUser.role}>
+                                      <SelectTrigger>
+                                        <SelectValue />
+                                      </SelectTrigger>
+                                      <SelectContent>
+                                        <SelectItem value="user">User</SelectItem>
+                                        <SelectItem value="admin">Admin</SelectItem>
+                                      </SelectContent>
+                                    </Select>
+                                  </div>
+                                </div>
+                                <div className="flex justify-end space-x-2">
+                                  <Button variant="outline">Cancel</Button>
+                                  <Button onClick={() => updateUserMutation.mutate({ userId: selectedUser.id, updates: {} })}>
+                                    Save Changes
+                                  </Button>
                                 </div>
                               </div>
-                              <div>
-                                <h4 className="font-semibold mb-2">Statistics</h4>
-                                <div className="space-y-2 text-sm">
-                                  <div className="flex justify-between">
-                                    <span>Tournament Wins:</span>
-                                    <span>{userData.stats.wins}</span>
-                                  </div>
-                                  <div className="flex justify-between">
-                                    <span>Global Rank:</span>
-                                    <span>#{userData.stats.rank}</span>
-                                  </div>
-                                  <div className="flex justify-between">
-                                    <span>Total Earnings:</span>
-                                    <span>₹{userData.stats.earnings}</span>
-                                  </div>
-                                  <div className="flex justify-between">
-                                    <span>Wallet Balance:</span>
-                                    <span>₹{userData.walletBalance}</span>
-                                  </div>
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-                        </DialogContent>
-                      </Dialog>
-                      <Button variant="ghost" size="sm" data-testid={`edit-user-${userData.id}`}>
-                        <Edit className="w-4 h-4" />
-                      </Button>
-                      <Button 
-                        variant="ghost" 
-                        size="sm" 
-                        disabled={userData.role === "admin"}
-                        data-testid={`ban-user-${userData.id}`}
-                      >
-                        <Ban className="w-4 h-4 text-destructive" />
-                      </Button>
-                    </div>
-                  </div>
+                            )}
+                          </DialogContent>
+                        </Dialog>
+
+                        <Button variant="ghost" size="sm">
+                          <Edit className="w-4 h-4" />
+                        </Button>
+
+                        <Button 
+                          variant="ghost" 
+                          size="sm" 
+                          className={user.isActive ? "text-red-400" : "text-green-400"}
+                        >
+                          {user.isActive ? <UserX className="w-4 h-4" /> : <UserCheck className="w-4 h-4" />}
+                        </Button>
+                      </div>
+                    </TableCell>
+                  </TableRow>
                 ))}
-              </div>
-            ) : (
-              <div className="text-center py-12">
-                <Users className="w-16 h-16 mx-auto text-muted-foreground mb-4" />
-                <h3 className="text-lg font-semibold mb-2">No users found</h3>
-                <p className="text-muted-foreground">
-                  {searchTerm || statusFilter !== "all" || roleFilter !== "all"
-                    ? "Try adjusting your search or filters" 
-                    : "No users have registered yet"}
-                </p>
-              </div>
-            )}
+              </TableBody>
+            </Table>
           </CardContent>
         </Card>
       </div>

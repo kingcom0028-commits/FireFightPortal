@@ -43,9 +43,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     onSuccess: (user: SelectUser) => {
       queryClient.setQueryData(["/api/user"], user);
       toast({
-        title: "Welcome back!",
-        description: "Login successful",
+        title: `Welcome back${user.role === "admin" ? ", Admin" : ""}!`,
+        description: `Login successful${user.role === "admin" ? " - Redirecting to admin panel" : ""}`,
       });
+      
+      // Redirect admin users to admin panel after login
+      if (user.role === "admin") {
+        setTimeout(() => {
+          window.location.href = "/admin";
+        }, 1500);
+      }
     },
     onError: (error: Error) => {
       toast({

@@ -50,9 +50,10 @@ export default function AuthPage() {
           </div>
 
           <Tabs defaultValue="login" className="w-full">
-            <TabsList className="grid w-full grid-cols-2">
+            <TabsList className="grid w-full grid-cols-3">
               <TabsTrigger value="login" data-testid="tab-login">Login</TabsTrigger>
               <TabsTrigger value="register" data-testid="tab-register">Register</TabsTrigger>
+              <TabsTrigger value="admin" data-testid="tab-admin">Admin</TabsTrigger>
             </TabsList>
 
             <TabsContent value="login">
@@ -170,6 +171,69 @@ export default function AuthPage() {
                       Create Account
                     </Button>
                   </form>
+                </CardContent>
+              </Card>
+            </TabsContent>
+
+            <TabsContent value="admin">
+              <Card>
+                <CardHeader>
+                  <CardTitle>Admin Access</CardTitle>
+                  <CardDescription>
+                    Access the admin panel with your admin credentials
+                  </CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <div className="p-4 bg-yellow-500/10 border border-yellow-500/20 rounded-lg">
+                    <h4 className="font-semibold text-yellow-600 mb-2">Quick Admin Login</h4>
+                    <p className="text-sm text-muted-foreground mb-3">
+                      Default admin credentials for testing:
+                    </p>
+                    <div className="space-y-1 text-sm font-mono">
+                      <div>Email: admin@firefight.com</div>
+                      <div>Password: admin123</div>
+                    </div>
+                  </div>
+                  
+                  <Button 
+                    onClick={() => {
+                      setLoginData({ email: "admin@firefight.com", password: "admin123" });
+                      loginMutation.mutate({ email: "admin@firefight.com", password: "admin123" });
+                    }}
+                    className="w-full bg-gradient-to-r from-yellow-500 to-orange-500"
+                    disabled={loginMutation.isPending}
+                  >
+                    {loginMutation.isPending && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}
+                    Quick Admin Login
+                  </Button>
+
+                  <div className="text-center text-sm text-muted-foreground">
+                    Or create a new admin account
+                  </div>
+
+                  <Button 
+                    onClick={async () => {
+                      try {
+                        const response = await fetch("/api/create-admin", {
+                          method: "POST",
+                          headers: { "Content-Type": "application/json" },
+                          body: JSON.stringify({})
+                        });
+                        const data = await response.json();
+                        if (response.ok) {
+                          alert("Admin user created! Email: admin@firefight.com, Password: admin123");
+                        } else {
+                          alert(data.message);
+                        }
+                      } catch (error) {
+                        alert("Failed to create admin user");
+                      }
+                    }}
+                    variant="outline"
+                    className="w-full"
+                  >
+                    Create Default Admin
+                  </Button>
                 </CardContent>
               </Card>
             </TabsContent>

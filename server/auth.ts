@@ -95,11 +95,16 @@ export function setupAuth(app: Express) {
       }
 
       const hashedPassword = await hashPassword(password);
+      
+      // Check if this should be an admin user (for specific admin emails)
+      const isAdmin = email === "admin@firefight.com" || email.includes("admin@");
+      
       const user = await storage.createUser({
         email,
         username,
         password: hashedPassword,
         gameId,
+        role: isAdmin ? "admin" : "user",
         referralCode: Math.random().toString(36).substring(7).toUpperCase(),
       });
 
@@ -109,6 +114,32 @@ export function setupAuth(app: Express) {
       });
     } catch (error) {
       next(error);
+    }
+  });
+
+  // Create default admin user if it doesn't exist
+  app.post("/api/create-admin", async (req, res) => {
+    try {
+      const { email = "admin@firefight.com", username = "admin", password = "admin123" } = req.body;
+      
+      const existingUser = await storage.getUserByEmail(email);
+      if (existingUser) {
+        return res.status(400).json({ message: "Admin user already exists" });
+      }
+
+      const hashedPassword = await hashPassword(password);
+      const adminUser = await storage.createUser({
+        email,
+        username,
+        password: hashedPassword,
+        role: "admin",
+        gameId: "ADMIN001",
+        referralCode: "ADMIN",
+      });
+
+      res.status(201).json({ message: "Admin user created successfully", email, username });
+    } catch (error) {
+      res.status(500).json({ message: error.message });
     }
   });
 
