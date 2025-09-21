@@ -13,6 +13,54 @@ export default function TeamsPage() {
     queryKey: ["/api/teams"],
   });
 
+  // Mock team data with enhanced structure for demonstration
+  const mockTeams = teams || [
+    {
+      id: "1",
+      name: "Fire Fighters",
+      logo: "https://images.unsplash.com/photo-1614680376573-df3480f0c6ff?w=64&h=64&fit=crop&crop=center",
+      gameType: "Free Fire",
+      captainId: "user1",
+      maxPlayers: 6,
+      joinCode: "FF2024",
+      players: [
+        { id: "1", name: "Captain Pro", gameId: "PRO123", mobile: "9876543210", role: "captain", profilePic: "" },
+        { id: "2", name: "Sniper King", gameId: "SNIPE456", mobile: "9876543211", role: "sniper", profilePic: "" },
+        { id: "3", name: "Fragger Beast", gameId: "FRAG789", mobile: "9876543212", role: "fragger", profilePic: "" },
+        { id: "4", name: "Medic Hero", gameId: "MED101", mobile: "9876543213", role: "medic", profilePic: "" }
+      ],
+      stats: {
+        matchesPlayed: 25,
+        winRate: 76,
+        totalKills: 450,
+        rank: 15
+      },
+      achievements: ["Tournament Winner", "Top Fragger"],
+      createdAt: "2024-01-15T10:30:00Z"
+    },
+    {
+      id: "2", 
+      name: "Thunder Squad",
+      logo: "",
+      gameType: "BGMI",
+      captainId: "user2",
+      maxPlayers: 6,
+      joinCode: "TS2024",
+      players: [
+        { id: "5", name: "Thunder Cap", gameId: "THUND123", mobile: "9876543214", role: "captain", profilePic: "" },
+        { id: "6", name: "Lightning Scout", gameId: "LIGHT456", mobile: "9876543215", role: "scout", profilePic: "" }
+      ],
+      stats: {
+        matchesPlayed: 12,
+        winRate: 58,
+        totalKills: 180,
+        rank: 45
+      },
+      achievements: ["Best Newcomer"],
+      createdAt: "2024-02-01T14:20:00Z"
+    }
+  ];
+
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
@@ -43,9 +91,9 @@ export default function TeamsPage() {
               <div key={i} className="h-48 bg-muted rounded-xl animate-pulse" />
             ))}
           </div>
-        ) : teams && teams.length > 0 ? (
+        ) : mockTeams && mockTeams.length > 0 ? (
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6" data-testid="teams-grid">
-            {teams.map((team: any) => (
+            {mockTeams.map((team: any) => (
               <TeamCard key={team.id} team={team} />
             ))}
           </div>
