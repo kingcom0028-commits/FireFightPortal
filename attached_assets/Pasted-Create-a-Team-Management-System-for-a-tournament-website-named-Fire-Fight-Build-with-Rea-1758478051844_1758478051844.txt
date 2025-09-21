@@ -1,0 +1,158 @@
+Create a **Team Management System** for a tournament website named "Fire Fight".  
+Build with **React/Next.js (frontend)**, **TailwindCSS (UI)**, and **Node.js/Express with MongoDB/PostgreSQL (backend)**.  
+The system must be **advanced, dynamic, responsive, and modular**.  
+
+---
+
+## **1. Create Team Modal**
+- Modal with:
+  - Left side: Upload Team Logo (image upload with preview + validation for size/type)
+  - Right side:
+    - Input: Team Name (required)
+    - Dropdown: Game Type (Free Fire, BGMI, CODM, Valorant, etc.)
+- Buttons:
+  - ➕ Add Player (opens Add Player Modal)
+  - 📩 Invite Player (generates team invite link/code)
+- Members Section (2×3 Grid View):
+  - Player Card:
+    - Profile Picture
+    - Role Icon (Captain 🎖️, Sniper 🎯, Fragger 🔫, Medic 💊, Scout 👟, Flex ⚡)
+    - Player Name
+    - Mobile Number
+    - Game ID
+    - Edit ✏️ and Delete 🗑️ icons
+- Bottom:
+  - ✅ Create Team (saves to database)
+  - ❌ Cancel
+
+**Dynamic Behaviors:**
+- Validate team name (unique check via backend API)
+- Minimum 2 players required, maximum 6
+- Auto-generate Team Join Code
+- Store logo image in cloud (e.g., AWS S3, Cloudinary)
+
+---
+
+## **2. Add Player Modal (Popup)**
+- Fields:
+  - Profile Picture Upload (with preview)
+  - Player Name (required)
+  - Role Dropdown (Captain, Sniper, etc.)
+  - Game ID (required)
+  - Mobile Number (unique validation per team)
+- Buttons:
+  - ✅ Add Player
+  - ❌ Cancel
+
+**Dynamic Behaviors:**
+- Validate duplicate players (same Game ID or mobile not allowed)
+- Role assignment highlights Captain if already selected
+- Save to team in backend instantly
+
+---
+
+## **3. Team Card Model (After Creation)**
+- Top Section:
+  - Left: Team Logo, Team Name, Game Type
+  - Center: Team Join Code + 📋 Copy Icon
+  - Right: 3-dot Menu → Popup Options:
+    - ✏️ Edit Team (opens Create Team Modal pre-filled)
+    - 👁️ View Team (opens View Team Modal)
+    - 🗑️ Delete Team (confirmation required)
+
+- Stats Section:
+  - Matches Played
+  - Win Rate
+  - Total Kills
+  - Rank / Tournament Joined
+
+- Members Section:
+  - Row of 6 slots:
+    - Filled: Profile Pic + Role Icon
+    - Empty: ➕ Add Player (opens Add Player Modal)
+
+- Footer:
+  - Bottom-right: Team Created Date & Time
+
+---
+
+## **4. View Team Modal**
+- Larger popup with:
+  - Team details (logo, name, game type, join code)
+  - Full player list with roles, stats
+  - Team history: tournaments joined, wins, kills
+- Option: Share Invite Code
+
+---
+
+## **5. Frontend Requirements**
+- Framework: React/Next.js + TailwindCSS
+- State management: Zustand/Redux/Context
+- Components:
+  - `CreateTeamModal`
+  - `AddPlayerModal`
+  - `TeamCard`
+  - `PlayerCard`
+  - `ViewTeamModal`
+- Animations with Framer Motion
+- Mobile responsive (grid layout adjusts for 1–2 columns)
+
+---
+
+## **6. Backend Requirements**
+- Framework: Node.js + Express
+- Database: MongoDB or PostgreSQL
+- APIs:
+  - `POST /teams` → Create team
+  - `PUT /teams/:id` → Edit team
+  - `DELETE /teams/:id` → Delete team
+  - `GET /teams` → List all teams
+  - `GET /teams/:id` → Team details
+  - `POST /teams/:id/players` → Add player
+  - `PUT /teams/:id/players/:playerId` → Edit player
+  - `DELETE /teams/:id/players/:playerId` → Remove player
+- Middleware:
+  - Authentication (JWT)
+  - Role validation (only team owner can edit/delete)
+- Image upload: Cloudinary or AWS S3 integration
+
+---
+
+## **7. Database Schema**
+**Teams**
+{
+id, name, logo, gameType, joinCode,
+players: [ { id, name, gameId, mobile, role, profilePic } ],
+stats: { matches, wins, kills, rank },
+createdBy, createdAt
+}
+
+markdown
+Copy code
+
+**Players (Embedded in Teams)**
+{ id, name, gameId, mobile, role, profilePic }
+
+markdown
+Copy code
+
+---
+
+## **8. Dynamic Features**
+- Real-time updates: If a player is added, all teammates see updates instantly (WebSockets/Socket.io)
+- Validation:
+  - Max 6 players
+  - 1 Captain only
+  - Unique team name and join code
+- Copy-to-clipboard for join code
+- Confirmation dialogs for delete actions
+- Auto-refresh team stats after each tournament
+
+---
+
+**Instructions for AI:**
+- Generate complete **frontend React components with TailwindCSS** for all modals and team cards
+- Generate **backend APIs and database models** for teams and players
+- Ensure **full CRUD functionality**
+- Implement **real-time updates** with Socket.io
+- Make design **modern, interactive, responsive, and production-ready**
