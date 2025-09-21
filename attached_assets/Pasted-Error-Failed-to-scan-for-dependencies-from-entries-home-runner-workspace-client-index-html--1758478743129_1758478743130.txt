@@ -1,0 +1,689 @@
+Error:   Failed to scan for dependencies from entries:
+  /home/runner/workspace/client/index.html
+
+  ✘ [ERROR] The symbol "AlertDialog" has already been declared
+
+    client/src/components/ui/alert-dialog.tsx:148:6:
+      148 │ const AlertDialog = AlertDialogPrimitive.Root
+          ╵       ~~~~~~~~~~~
+
+  The symbol "AlertDialog" was originally declared here:
+
+    client/src/components/ui/alert-dialog.tsx:7:6:
+      7 │ const AlertDialog = AlertDialogPrimitive.Root
+        ╵       ~~~~~~~~~~~
+
+
+✘ [ERROR] The symbol "AlertDialogTrigger" has already been declared
+
+    client/src/components/ui/alert-dialog.tsx:150:6:
+      150 │ const AlertDialogTrigger = AlertDialogPrimitive.Trigger
+          ╵       ~~~~~~~~~~~~~~~~~~
+
+  The symbol "AlertDialogTrigger" was originally declared here:
+
+    client/src/components/ui/alert-dialog.tsx:9:6:
+      9 │ const AlertDialogTrigger = AlertDialogPrimitive.Trigger
+        ╵       ~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] The symbol "AlertDialogPortal" has already been declared
+
+    client/src/components/ui/alert-dialog.tsx:152:6:
+      152 │ const AlertDialogPortal = AlertDialogPrimitive.Portal
+          ╵       ~~~~~~~~~~~~~~~~~
+
+  The symbol "AlertDialogPortal" was originally declared here:
+
+    client/src/components/ui/alert-dialog.tsx:11:6:
+      11 │ const AlertDialogPortal = AlertDialogPrimitive.Portal
+         ╵       ~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] The symbol "AlertDialogOverlay" has already been declared
+
+    client/src/components/ui/alert-dialog.tsx:154:6:
+      154 │ const AlertDialogOverlay = React.forwardRef<
+          ╵       ~~~~~~~~~~~~~~~~~~
+
+  The symbol "AlertDialogOverlay" was originally declared here:
+
+    client/src/components/ui/alert-dialog.tsx:13:6:
+      13 │ const AlertDialogOverlay = React.forwardRef<
+         ╵       ~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] The symbol "AlertDialogContent" has already been declared
+
+    client/src/components/ui/alert-dialog.tsx:169:6:
+      169 │ const AlertDialogContent = React.forwardRef<
+          ╵       ~~~~~~~~~~~~~~~~~~
+
+  The symbol "AlertDialogContent" was originally declared here:
+
+    client/src/components/ui/alert-dialog.tsx:28:6:
+      28 │ const AlertDialogContent = React.forwardRef<
+         ╵       ~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] The symbol "AlertDialogHeader" has already been declared
+
+    client/src/components/ui/alert-dialog.tsx:187:6:
+      187 │ const AlertDialogHeader = ({
+          ╵       ~~~~~~~~~~~~~~~~~
+
+  The symbol "AlertDialogHeader" was originally declared here:
+
+    client/src/components/ui/alert-dialog.tsx:46:6:
+      46 │ const AlertDialogHeader = ({
+         ╵       ~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] The symbol "AlertDialogFooter" has already been declared
+
+    client/src/components/ui/alert-dialog.tsx:201:6:
+      201 │ const AlertDialogFooter = ({
+          ╵       ~~~~~~~~~~~~~~~~~
+
+  The symbol "AlertDialogFooter" was originally declared here:
+
+    client/src/components/ui/alert-dialog.tsx:60:6:
+      60 │ const AlertDialogFooter = ({
+         ╵       ~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] The symbol "AlertDialogTitle" has already been declared
+
+    client/src/components/ui/alert-dialog.tsx:215:6:
+      215 │ const AlertDialogTitle = React.forwardRef<
+          ╵       ~~~~~~~~~~~~~~~~
+
+  The symbol "AlertDialogTitle" was originally declared here:
+
+    client/src/components/ui/alert-dialog.tsx:74:6:
+      74 │ const AlertDialogTitle = React.forwardRef<
+         ╵       ~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] The symbol "AlertDialogDescription" has already been declared
+
+    client/src/components/ui/alert-dialog.tsx:227:6:
+      227 │ const AlertDialogDescription = React.forwardRef<
+          ╵       ~~~~~~~~~~~~~~~~~~~~~~
+
+  The symbol "AlertDialogDescription" was originally declared here:
+
+    client/src/components/ui/alert-dialog.tsx:86:6:
+      86 │ const AlertDialogDescription = React.forwardRef<
+         ╵       ~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] The symbol "AlertDialogAction" has already been declared
+
+    client/src/components/ui/alert-dialog.tsx:239:6:
+      239 │ const AlertDialogAction = React.forwardRef<
+          ╵       ~~~~~~~~~~~~~~~~~
+
+  The symbol "AlertDialogAction" was originally declared here:
+
+    client/src/components/ui/alert-dialog.tsx:99:6:
+      99 │ const AlertDialogAction = React.forwardRef<
+         ╵       ~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] The symbol "AlertDialogCancel" has already been declared
+
+    client/src/components/ui/alert-dialog.tsx:251:6:
+      251 │ const AlertDialogCancel = React.forwardRef<
+          ╵       ~~~~~~~~~~~~~~~~~
+
+  The symbol "AlertDialogCancel" was originally declared here:
+
+    client/src/components/ui/alert-dialog.tsx:111:6:
+      111 │ const AlertDialogCancel = React.forwardRef<
+          ╵       ~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] Multiple exports with the same name "AlertDialog"
+
+    client/src/components/ui/alert-dialog.tsx:268:2:
+      268 │   AlertDialog,
+          ╵   ~~~~~~~~~~~
+
+  The name "AlertDialog" was originally exported here:
+
+    client/src/components/ui/alert-dialog.tsx:128:2:
+      128 │   AlertDialog,
+          ╵   ~~~~~~~~~~~
+
+
+✘ [ERROR] Multiple exports with the same name "AlertDialogPortal"
+
+    client/src/components/ui/alert-dialog.tsx:269:2:
+      269 │   AlertDialogPortal,
+          ╵   ~~~~~~~~~~~~~~~~~
+
+  The name "AlertDialogPortal" was originally exported here:
+
+    client/src/components/ui/alert-dialog.tsx:129:2:
+      129 │   AlertDialogPortal,
+          ╵   ~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] Multiple exports with the same name "AlertDialogOverlay"
+
+    client/src/components/ui/alert-dialog.tsx:270:2:
+      270 │   AlertDialogOverlay,
+          ╵   ~~~~~~~~~~~~~~~~~~
+
+  The name "AlertDialogOverlay" was originally exported here:
+
+    client/src/components/ui/alert-dialog.tsx:130:2:
+      130 │   AlertDialogOverlay,
+          ╵   ~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] Multiple exports with the same name "AlertDialogTrigger"
+
+    client/src/components/ui/alert-dialog.tsx:271:2:
+      271 │   AlertDialogTrigger,
+          ╵   ~~~~~~~~~~~~~~~~~~
+
+  The name "AlertDialogTrigger" was originally exported here:
+
+    client/src/components/ui/alert-dialog.tsx:131:2:
+      131 │   AlertDialogTrigger,
+          ╵   ~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] Multiple exports with the same name "AlertDialogContent"
+
+    client/src/components/ui/alert-dialog.tsx:272:2:
+      272 │   AlertDialogContent,
+          ╵   ~~~~~~~~~~~~~~~~~~
+
+  The name "AlertDialogContent" was originally exported here:
+
+    client/src/components/ui/alert-dialog.tsx:132:2:
+      132 │   AlertDialogContent,
+          ╵   ~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] Multiple exports with the same name "AlertDialogHeader"
+
+    client/src/components/ui/alert-dialog.tsx:273:2:
+      273 │   AlertDialogHeader,
+          ╵   ~~~~~~~~~~~~~~~~~
+
+  The name "AlertDialogHeader" was originally exported here:
+
+    client/src/components/ui/alert-dialog.tsx:133:2:
+      133 │   AlertDialogHeader,
+          ╵   ~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] Multiple exports with the same name "AlertDialogFooter"
+
+    client/src/components/ui/alert-dialog.tsx:274:2:
+      274 │   AlertDialogFooter,
+          ╵   ~~~~~~~~~~~~~~~~~
+
+  The name "AlertDialogFooter" was originally exported here:
+
+    client/src/components/ui/alert-dialog.tsx:134:2:
+      134 │   AlertDialogFooter,
+          ╵   ~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] Multiple exports with the same name "AlertDialogTitle"
+
+    client/src/components/ui/alert-dialog.tsx:275:2:
+      275 │   AlertDialogTitle,
+          ╵   ~~~~~~~~~~~~~~~~
+
+  The name "AlertDialogTitle" was originally exported here:
+
+    client/src/components/ui/alert-dialog.tsx:135:2:
+      135 │   AlertDialogTitle,
+          ╵   ~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] Multiple exports with the same name "AlertDialogDescription"
+
+    client/src/components/ui/alert-dialog.tsx:276:2:
+      276 │   AlertDialogDescription,
+          ╵   ~~~~~~~~~~~~~~~~~~~~~~
+
+  The name "AlertDialogDescription" was originally exported here:
+
+    client/src/components/ui/alert-dialog.tsx:136:2:
+      136 │   AlertDialogDescription,
+          ╵   ~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] Multiple exports with the same name "AlertDialogAction"
+
+    client/src/components/ui/alert-dialog.tsx:277:2:
+      277 │   AlertDialogAction,
+          ╵   ~~~~~~~~~~~~~~~~~
+
+  The name "AlertDialogAction" was originally exported here:
+
+    client/src/components/ui/alert-dialog.tsx:137:2:
+      137 │   AlertDialogAction,
+          ╵   ~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] Multiple exports with the same name "AlertDialogCancel"
+
+    client/src/components/ui/alert-dialog.tsx:278:2:
+      278 │   AlertDialogCancel,
+          ╵   ~~~~~~~~~~~~~~~~~
+
+  The name "AlertDialogCancel" was originally exported here:
+
+    client/src/components/ui/alert-dialog.tsx:138:2:
+      138 │   AlertDialogCancel,
+          ╵   ~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] The symbol "DropdownMenu" has already been declared
+
+    client/src/components/ui/dropdown-menu.tsx:207:6:
+      207 │ const DropdownMenu = DropdownMenuPrimitive.Root
+          ╵       ~~~~~~~~~~~~
+
+  The symbol "DropdownMenu" was originally declared here:
+
+    client/src/components/ui/dropdown-menu.tsx:7:6:
+      7 │ const DropdownMenu = DropdownMenuPrimitive.Root
+        ╵       ~~~~~~~~~~~~
+
+
+✘ [ERROR] The symbol "DropdownMenuTrigger" has already been declared
+
+    client/src/components/ui/dropdown-menu.tsx:209:6:
+      209 │ const DropdownMenuTrigger = DropdownMenuPrimitive.Trigger
+          ╵       ~~~~~~~~~~~~~~~~~~~
+
+  The symbol "DropdownMenuTrigger" was originally declared here:
+
+    client/src/components/ui/dropdown-menu.tsx:9:6:
+      9 │ const DropdownMenuTrigger = DropdownMenuPrimitive.Trigger
+        ╵       ~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] The symbol "DropdownMenuGroup" has already been declared
+
+    client/src/components/ui/dropdown-menu.tsx:211:6:
+      211 │ const DropdownMenuGroup = DropdownMenuPrimitive.Group
+          ╵       ~~~~~~~~~~~~~~~~~
+
+  The symbol "DropdownMenuGroup" was originally declared here:
+
+    client/src/components/ui/dropdown-menu.tsx:11:6:
+      11 │ const DropdownMenuGroup = DropdownMenuPrimitive.Group
+         ╵       ~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] The symbol "DropdownMenuPortal" has already been declared
+
+    client/src/components/ui/dropdown-menu.tsx:213:6:
+      213 │ const DropdownMenuPortal = DropdownMenuPrimitive.Portal
+          ╵       ~~~~~~~~~~~~~~~~~~
+
+  The symbol "DropdownMenuPortal" was originally declared here:
+
+    client/src/components/ui/dropdown-menu.tsx:13:6:
+      13 │ const DropdownMenuPortal = DropdownMenuPrimitive.Portal
+         ╵       ~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] The symbol "DropdownMenuSub" has already been declared
+
+    client/src/components/ui/dropdown-menu.tsx:215:6:
+      215 │ const DropdownMenuSub = DropdownMenuPrimitive.Sub
+          ╵       ~~~~~~~~~~~~~~~
+
+  The symbol "DropdownMenuSub" was originally declared here:
+
+    client/src/components/ui/dropdown-menu.tsx:15:6:
+      15 │ const DropdownMenuSub = DropdownMenuPrimitive.Sub
+         ╵       ~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] The symbol "DropdownMenuRadioGroup" has already been declared
+
+    client/src/components/ui/dropdown-menu.tsx:217:6:
+      217 │ const DropdownMenuRadioGroup = DropdownMenuPrimitive.RadioGroup
+          ╵       ~~~~~~~~~~~~~~~~~~~~~~
+
+  The symbol "DropdownMenuRadioGroup" was originally declared here:
+
+    client/src/components/ui/dropdown-menu.tsx:17:6:
+      17 │ const DropdownMenuRadioGroup = DropdownMenuPrimitive.RadioGroup
+         ╵       ~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] The symbol "DropdownMenuSubTrigger" has already been declared
+
+    client/src/components/ui/dropdown-menu.tsx:219:6:
+      219 │ const DropdownMenuSubTrigger = React.forwardRef<
+          ╵       ~~~~~~~~~~~~~~~~~~~~~~
+
+  The symbol "DropdownMenuSubTrigger" was originally declared here:
+
+    client/src/components/ui/dropdown-menu.tsx:19:6:
+      19 │ const DropdownMenuSubTrigger = React.forwardRef<
+         ╵       ~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] The symbol "DropdownMenuSubContent" has already been declared
+
+    client/src/components/ui/dropdown-menu.tsx:241:6:
+      241 │ const DropdownMenuSubContent = React.forwardRef<
+          ╵       ~~~~~~~~~~~~~~~~~~~~~~
+
+  The symbol "DropdownMenuSubContent" was originally declared here:
+
+    client/src/components/ui/dropdown-menu.tsx:41:6:
+      41 │ const DropdownMenuSubContent = React.forwardRef<
+         ╵       ~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] The symbol "DropdownMenuContent" has already been declared
+
+    client/src/components/ui/dropdown-menu.tsx:257:6:
+      257 │ const DropdownMenuContent = React.forwardRef<
+          ╵       ~~~~~~~~~~~~~~~~~~~
+
+  The symbol "DropdownMenuContent" was originally declared here:
+
+    client/src/components/ui/dropdown-menu.tsx:57:6:
+      57 │ const DropdownMenuContent = React.forwardRef<
+         ╵       ~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] The symbol "DropdownMenuItem" has already been declared
+
+    client/src/components/ui/dropdown-menu.tsx:275:6:
+      275 │ const DropdownMenuItem = React.forwardRef<
+          ╵       ~~~~~~~~~~~~~~~~
+
+  The symbol "DropdownMenuItem" was originally declared here:
+
+    client/src/components/ui/dropdown-menu.tsx:75:6:
+      75 │ const DropdownMenuItem = React.forwardRef<
+         ╵       ~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] The symbol "DropdownMenuCheckboxItem" has already been declared
+
+    client/src/components/ui/dropdown-menu.tsx:293:6:
+      293 │ const DropdownMenuCheckboxItem = React.forwardRef<
+          ╵       ~~~~~~~~~~~~~~~~~~~~~~~~
+
+  The symbol "DropdownMenuCheckboxItem" was originally declared here:
+
+    client/src/components/ui/dropdown-menu.tsx:93:6:
+      93 │ const DropdownMenuCheckboxItem = React.forwardRef<
+         ╵       ~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] The symbol "DropdownMenuRadioItem" has already been declared
+
+    client/src/components/ui/dropdown-menu.tsx:317:6:
+      317 │ const DropdownMenuRadioItem = React.forwardRef<
+          ╵       ~~~~~~~~~~~~~~~~~~~~~
+
+  The symbol "DropdownMenuRadioItem" was originally declared here:
+
+    client/src/components/ui/dropdown-menu.tsx:117:6:
+      117 │ const DropdownMenuRadioItem = React.forwardRef<
+          ╵       ~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] The symbol "DropdownMenuLabel" has already been declared
+
+    client/src/components/ui/dropdown-menu.tsx:339:6:
+      339 │ const DropdownMenuLabel = React.forwardRef<
+          ╵       ~~~~~~~~~~~~~~~~~
+
+  The symbol "DropdownMenuLabel" was originally declared here:
+
+    client/src/components/ui/dropdown-menu.tsx:139:6:
+      139 │ const DropdownMenuLabel = React.forwardRef<
+          ╵       ~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] The symbol "DropdownMenuSeparator" has already been declared
+
+    client/src/components/ui/dropdown-menu.tsx:357:6:
+      357 │ const DropdownMenuSeparator = React.forwardRef<
+          ╵       ~~~~~~~~~~~~~~~~~~~~~
+
+  The symbol "DropdownMenuSeparator" was originally declared here:
+
+    client/src/components/ui/dropdown-menu.tsx:157:6:
+      157 │ const DropdownMenuSeparator = React.forwardRef<
+          ╵       ~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] The symbol "DropdownMenuShortcut" has already been declared
+
+    client/src/components/ui/dropdown-menu.tsx:369:6:
+      369 │ const DropdownMenuShortcut = ({
+          ╵       ~~~~~~~~~~~~~~~~~~~~
+
+  The symbol "DropdownMenuShortcut" was originally declared here:
+
+    client/src/components/ui/dropdown-menu.tsx:169:6:
+      169 │ const DropdownMenuShortcut = ({
+          ╵       ~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] Multiple exports with the same name "DropdownMenu"
+
+    client/src/components/ui/dropdown-menu.tsx:383:2:
+      383 │   DropdownMenu,
+          ╵   ~~~~~~~~~~~~
+
+  The name "DropdownMenu" was originally exported here:
+
+    client/src/components/ui/dropdown-menu.tsx:183:2:
+      183 │   DropdownMenu,
+          ╵   ~~~~~~~~~~~~
+
+
+✘ [ERROR] Multiple exports with the same name "DropdownMenuTrigger"
+
+    client/src/components/ui/dropdown-menu.tsx:384:2:
+      384 │   DropdownMenuTrigger,
+          ╵   ~~~~~~~~~~~~~~~~~~~
+
+  The name "DropdownMenuTrigger" was originally exported here:
+
+    client/src/components/ui/dropdown-menu.tsx:184:2:
+      184 │   DropdownMenuTrigger,
+          ╵   ~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] Multiple exports with the same name "DropdownMenuContent"
+
+    client/src/components/ui/dropdown-menu.tsx:385:2:
+      385 │   DropdownMenuContent,
+          ╵   ~~~~~~~~~~~~~~~~~~~
+
+  The name "DropdownMenuContent" was originally exported here:
+
+    client/src/components/ui/dropdown-menu.tsx:185:2:
+      185 │   DropdownMenuContent,
+          ╵   ~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] Multiple exports with the same name "DropdownMenuItem"
+
+    client/src/components/ui/dropdown-menu.tsx:386:2:
+      386 │   DropdownMenuItem,
+          ╵   ~~~~~~~~~~~~~~~~
+
+  The name "DropdownMenuItem" was originally exported here:
+
+    client/src/components/ui/dropdown-menu.tsx:186:2:
+      186 │   DropdownMenuItem,
+          ╵   ~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] Multiple exports with the same name "DropdownMenuCheckboxItem"
+
+    client/src/components/ui/dropdown-menu.tsx:387:2:
+      387 │   DropdownMenuCheckboxItem,
+          ╵   ~~~~~~~~~~~~~~~~~~~~~~~~
+
+  The name "DropdownMenuCheckboxItem" was originally exported here:
+
+    client/src/components/ui/dropdown-menu.tsx:187:2:
+      187 │   DropdownMenuCheckboxItem,
+          ╵   ~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] Multiple exports with the same name "DropdownMenuRadioItem"
+
+    client/src/components/ui/dropdown-menu.tsx:388:2:
+      388 │   DropdownMenuRadioItem,
+          ╵   ~~~~~~~~~~~~~~~~~~~~~
+
+  The name "DropdownMenuRadioItem" was originally exported here:
+
+    client/src/components/ui/dropdown-menu.tsx:188:2:
+      188 │   DropdownMenuRadioItem,
+          ╵   ~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] Multiple exports with the same name "DropdownMenuLabel"
+
+    client/src/components/ui/dropdown-menu.tsx:389:2:
+      389 │   DropdownMenuLabel,
+          ╵   ~~~~~~~~~~~~~~~~~
+
+  The name "DropdownMenuLabel" was originally exported here:
+
+    client/src/components/ui/dropdown-menu.tsx:189:2:
+      189 │   DropdownMenuLabel,
+          ╵   ~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] Multiple exports with the same name "DropdownMenuSeparator"
+
+    client/src/components/ui/dropdown-menu.tsx:390:2:
+      390 │   DropdownMenuSeparator,
+          ╵   ~~~~~~~~~~~~~~~~~~~~~
+
+  The name "DropdownMenuSeparator" was originally exported here:
+
+    client/src/components/ui/dropdown-menu.tsx:190:2:
+      190 │   DropdownMenuSeparator,
+          ╵   ~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] Multiple exports with the same name "DropdownMenuShortcut"
+
+    client/src/components/ui/dropdown-menu.tsx:391:2:
+      391 │   DropdownMenuShortcut,
+          ╵   ~~~~~~~~~~~~~~~~~~~~
+
+  The name "DropdownMenuShortcut" was originally exported here:
+
+    client/src/components/ui/dropdown-menu.tsx:191:2:
+      191 │   DropdownMenuShortcut,
+          ╵   ~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] Multiple exports with the same name "DropdownMenuGroup"
+
+    client/src/components/ui/dropdown-menu.tsx:392:2:
+      392 │   DropdownMenuGroup,
+          ╵   ~~~~~~~~~~~~~~~~~
+
+  The name "DropdownMenuGroup" was originally exported here:
+
+    client/src/components/ui/dropdown-menu.tsx:192:2:
+      192 │   DropdownMenuGroup,
+          ╵   ~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] Multiple exports with the same name "DropdownMenuPortal"
+
+    client/src/components/ui/dropdown-menu.tsx:393:2:
+      393 │   DropdownMenuPortal,
+          ╵   ~~~~~~~~~~~~~~~~~~
+
+  The name "DropdownMenuPortal" was originally exported here:
+
+    client/src/components/ui/dropdown-menu.tsx:193:2:
+      193 │   DropdownMenuPortal,
+          ╵   ~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] Multiple exports with the same name "DropdownMenuSub"
+
+    client/src/components/ui/dropdown-menu.tsx:394:2:
+      394 │   DropdownMenuSub,
+          ╵   ~~~~~~~~~~~~~~~
+
+  The name "DropdownMenuSub" was originally exported here:
+
+    client/src/components/ui/dropdown-menu.tsx:194:2:
+      194 │   DropdownMenuSub,
+          ╵   ~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] Multiple exports with the same name "DropdownMenuSubContent"
+
+    client/src/components/ui/dropdown-menu.tsx:395:2:
+      395 │   DropdownMenuSubContent,
+          ╵   ~~~~~~~~~~~~~~~~~~~~~~
+
+  The name "DropdownMenuSubContent" was originally exported here:
+
+    client/src/components/ui/dropdown-menu.tsx:195:2:
+      195 │   DropdownMenuSubContent,
+          ╵   ~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] Multiple exports with the same name "DropdownMenuSubTrigger"
+
+    client/src/components/ui/dropdown-menu.tsx:396:2:
+      396 │   DropdownMenuSubTrigger,
+          ╵   ~~~~~~~~~~~~~~~~~~~~~~
+
+  The name "DropdownMenuSubTrigger" was originally exported here:
+
+    client/src/components/ui/dropdown-menu.tsx:196:2:
+      196 │   DropdownMenuSubTrigger,
+          ╵   ~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] Multiple exports with the same name "DropdownMenuRadioGroup"
+
+    client/src/components/ui/dropdown-menu.tsx:397:2:
+      397 │   DropdownMenuRadioGroup,
+          ╵   ~~~~~~~~~~~~~~~~~~~~~~
+
+  The name "DropdownMenuRadioGroup" was originally exported here:
+
+    client/src/components/ui/dropdown-menu.tsx:197:2:
+      197 │   DropdownMenuRadioGroup,
+          ╵   ~~~~~~~~~~~~~~~~~~~~~~
+
+
+    at failureErrorWithLog (/home/runner/workspace/node_modules/vite/node_modules/esbuild/lib/main.js:1472:15)
+    at /home/runner/workspace/node_modules/vite/node_modules/esbuild/lib/main.js:945:25
+    at runOnEndCallbacks (/home/runner/workspace/node_modules/vite/node_modules/esbuild/lib/main.js:1315:45)
+    at buildResponseToResult (/home/runner/workspace/node_modules/vite/node_modules/esbuild/lib/main.js:943:7)
+    at /home/runner/workspace/node_modules/vite/node_modules/esbuild/lib/main.js:955:9
+    at new Promise (<anonymous>)
+    at requestCallbacks.on-end (/home/runner/workspace/node_modules/vite/node_modules/esbuild/lib/main.js:954:54)
+    at handleRequest (/home/runner/workspace/node_modules/vite/node_modules/esbuild/lib/main.js:647:17)
+    at handleIncomingPacket (/home/runner/workspace/node_modules/vite/node_modules/esbuild/lib/main.js:672:7)
+    at Socket.readFromStdout (/home/runner/workspace/node_modules/vite/node_modules/esbuild/lib/main.js:600:7)
