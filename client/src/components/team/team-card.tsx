@@ -287,25 +287,7 @@ export function TeamCard({ team }: TeamCardProps) {
             </div>
           </div>
 
-          {/* Achievements */}
-          {team.achievements && team.achievements.length > 0 && (
-            <div className="space-y-2">
-              <h4 className="text-sm font-semibold">Recent Achievements</h4>
-              <div className="flex flex-wrap gap-1">
-                {team.achievements.slice(0, 2).map((achievement, index) => (
-                  <Badge key={index} variant="outline" className="text-xs">
-                    <Trophy className="w-3 h-3 mr-1" />
-                    {achievement}
-                  </Badge>
-                ))}
-                {team.achievements.length > 2 && (
-                  <Badge variant="outline" className="text-xs">
-                    +{team.achievements.length - 2} more
-                  </Badge>
-                )}
-              </div>
-            </div>
-          )}
+          
 
           {/* Footer */}
           <div className="flex items-center justify-between pt-2 border-t border-border">

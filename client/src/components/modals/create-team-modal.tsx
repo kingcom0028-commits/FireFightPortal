@@ -203,7 +203,7 @@ export function CreateTeamModal({ isOpen, onClose, team }: CreateTeamModalProps)
   return (
     <>
       <Dialog open={isOpen} onOpenChange={onClose}>
-        <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto" data-testid="create-team-modal">
+        <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto" data-testid="create-team-modal">
           <DialogHeader>
             <DialogTitle>{team ? "Edit Team" : "Create Team"}</DialogTitle>
           </DialogHeader>
@@ -215,18 +215,29 @@ export function CreateTeamModal({ isOpen, onClose, team }: CreateTeamModalProps)
               <div className="space-y-4">
                 <Label>Team Logo</Label>
                 <div className="flex flex-col items-center space-y-4">
-                  <div className="w-32 h-32 bg-muted rounded-lg flex items-center justify-center border-2 border-dashed border-border">
+                  <div className="w-32 h-32 bg-muted rounded-lg flex items-center justify-center border-2 border-dashed border-border cursor-pointer hover:border-primary transition-colors">
                     {teamLogo ? (
                       <img src={teamLogo} alt="Team logo" className="w-30 h-30 rounded-lg object-cover" />
                     ) : (
-                      <Upload className="w-8 h-8 text-muted-foreground" />
+                      <div className="text-center">
+                        <Upload className="w-8 h-8 text-muted-foreground mx-auto mb-2" />
+                        <p className="text-sm text-muted-foreground">Upload Logo</p>
+                      </div>
                     )}
                   </div>
                   <Input
-                    placeholder="Logo URL"
-                    value={teamLogo}
-                    onChange={(e) => setTeamLogo(e.target.value)}
+                    type="file"
+                    accept="image/*"
+                    onChange={(e) => {
+                      const file = e.target.files?.[0];
+                      if (file) {
+                        const reader = new FileReader();
+                        reader.onload = (e) => setTeamLogo(e.target?.result as string);
+                        reader.readAsDataURL(file);
+                      }
+                    }}
                     data-testid="input-team-logo"
+                    className="cursor-pointer"
                   />
                 </div>
               </div>
@@ -300,7 +311,7 @@ export function CreateTeamModal({ isOpen, onClose, team }: CreateTeamModalProps)
             {/* Members Section - 2x3 Grid */}
             <div className="space-y-4">
               <h4 className="font-semibold">Team Members ({players.length}/6)</h4>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              <div className="grid grid-cols-2 gap-4">
                 {players.map((player) => (
                   <div
                     key={player.id}

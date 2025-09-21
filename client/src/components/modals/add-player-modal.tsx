@@ -170,7 +170,7 @@ export function AddPlayerModal({
           <div className="space-y-2">
             <Label>Profile Picture</Label>
             <div className="flex items-center space-x-4">
-              <div className="w-16 h-16 bg-muted rounded-full flex items-center justify-center border-2 border-dashed border-border">
+              <div className="w-16 h-16 bg-muted rounded-full flex items-center justify-center border-2 border-dashed border-border cursor-pointer hover:border-primary transition-colors">
                 {playerData.profilePic ? (
                   <img 
                     src={playerData.profilePic} 
@@ -178,15 +178,26 @@ export function AddPlayerModal({
                     className="w-14 h-14 rounded-full object-cover" 
                   />
                 ) : (
-                  <Upload className="w-6 h-6 text-muted-foreground" />
+                  <div className="text-center">
+                    <Upload className="w-5 h-5 text-muted-foreground mx-auto mb-1" />
+                    <p className="text-xs text-muted-foreground">Upload</p>
+                  </div>
                 )}
               </div>
               <div className="flex-1">
                 <Input
-                  placeholder="Profile picture URL (optional)"
-                  value={playerData.profilePic}
-                  onChange={(e) => setPlayerData({ ...playerData, profilePic: e.target.value })}
+                  type="file"
+                  accept="image/*"
+                  onChange={(e) => {
+                    const file = e.target.files?.[0];
+                    if (file) {
+                      const reader = new FileReader();
+                      reader.onload = (e) => setPlayerData({ ...playerData, profilePic: e.target?.result as string });
+                      reader.readAsDataURL(file);
+                    }
+                  }}
                   data-testid="input-profile-pic"
+                  className="cursor-pointer"
                 />
               </div>
             </div>
@@ -205,46 +216,47 @@ export function AddPlayerModal({
             />
           </div>
 
-          {/* Role */}
-          <div className="space-y-2">
-            <Label>Role *</Label>
-            <Select 
-              value={playerData.role} 
-              onValueChange={(value) => setPlayerData({ ...playerData, role: value })}
-            >
-              <SelectTrigger data-testid="select-player-role">
-                <SelectValue placeholder="Select player role" />
-              </SelectTrigger>
-              <SelectContent>
-                {roles.map((role) => (
-                  <SelectItem 
-                    key={role.value} 
-                    value={role.value}
-                    disabled={role.value === "captain" && existingPlayers.some(p => 
-                      p.role === "captain" && p.id !== existingPlayer?.id
-                    )}
-                  >
-                    <div className="flex items-center space-x-2">
-                      <span>{role.icon}</span>
-                      <span>{role.label}</span>
-                    </div>
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
+          {/* Role and Game ID in one row */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="space-y-2">
+              <Label>Role *</Label>
+              <Select 
+                value={playerData.role} 
+                onValueChange={(value) => setPlayerData({ ...playerData, role: value })}
+              >
+                <SelectTrigger data-testid="select-player-role">
+                  <SelectValue placeholder="Select player role" />
+                </SelectTrigger>
+                <SelectContent>
+                  {roles.map((role) => (
+                    <SelectItem 
+                      key={role.value} 
+                      value={role.value}
+                      disabled={role.value === "captain" && existingPlayers.some(p => 
+                        p.role === "captain" && p.id !== existingPlayer?.id
+                      )}
+                    >
+                      <div className="flex items-center space-x-2">
+                        <span>{role.icon}</span>
+                        <span>{role.label}</span>
+                      </div>
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
 
-          {/* Game ID */}
-          <div className="space-y-2">
-            <Label htmlFor="game-id">Game ID *</Label>
-            <Input
-              id="game-id"
-              placeholder="Enter game ID"
-              value={playerData.gameId}
-              onChange={(e) => setPlayerData({ ...playerData, gameId: e.target.value })}
-              required
-              data-testid="input-game-id"
-            />
+            <div className="space-y-2">
+              <Label htmlFor="game-id">Game ID *</Label>
+              <Input
+                id="game-id"
+                placeholder="Enter game ID"
+                value={playerData.gameId}
+                onChange={(e) => setPlayerData({ ...playerData, gameId: e.target.value })}
+                required
+                data-testid="input-game-id"
+              />
+            </div>
           </div>
 
           {/* Mobile Number */}
