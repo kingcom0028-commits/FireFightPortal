@@ -103,10 +103,7 @@ export default function UsersManagement() {
   const [roleFilter, setRoleFilter] = useState("all");
   const [selectedUser, setSelectedUser] = useState<any>(null);
 
-  // Redirect non-admin users
-  if (user?.role !== "admin") {
-    return <Redirect to="/" />;
-  }
+  
 
   const { data: adminStats } = useQuery({
     queryKey: ["/api/admin/stats"],

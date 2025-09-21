@@ -38,6 +38,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const loginMutation = useMutation({
     mutationFn: async (credentials: LoginData) => {
       const res = await apiRequest("POST", "/api/login", credentials);
+      if (!res.ok) {
+        throw new Error("Login failed");
+      }
       return await res.json();
     },
     onSuccess: (user: SelectUser) => {
@@ -47,11 +50,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         description: `Login successful${user.role === "admin" ? " - Redirecting to admin panel" : ""}`,
       });
       
+      // Force a query invalidation to ensure user data is fresh
+      queryClient.invalidateQueries({ queryKey: ["/api/user"] });
+      
       // Redirect admin users to admin panel after login
       if (user.role === "admin") {
         setTimeout(() => {
           window.location.href = "/admin";
-        }, 1500);
+        }, 1000);
       }
     },
     onError: (error: Error) => {

@@ -21,10 +21,7 @@ import { Redirect } from "wouter";
 export default function AdminDashboard() {
   const { user } = useAuth();
 
-  // Redirect non-admin users
-  if (user?.role !== "admin") {
-    return <Redirect to="/" />;
-  }
+  
 
   const { data: adminStats, isLoading: statsLoading } = useQuery({
     queryKey: ["/api/admin/stats"],

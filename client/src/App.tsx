@@ -32,10 +32,10 @@ function Router() {
       <ProtectedRoute path="/leaderboard" component={LeaderboardPage} />
       <ProtectedRoute path="/profile" component={ProfilePage} />
       <ProtectedRoute path="/wallet" component={WalletPage} />
-      <ProtectedRoute path="/admin" component={AdminDashboard} />
-      <ProtectedRoute path="/admin/tournaments" component={AdminTournaments} />
-      <ProtectedRoute path="/admin/users" component={AdminUsers} />
-      <ProtectedRoute path="/admin/transactions" component={AdminTransactions} />
+      <ProtectedRoute path="/admin" component={AdminDashboard} adminOnly={true} />
+      <ProtectedRoute path="/admin/tournaments" component={AdminTournaments} adminOnly={true} />
+      <ProtectedRoute path="/admin/users" component={AdminUsers} adminOnly={true} />
+      <ProtectedRoute path="/admin/transactions" component={AdminTransactions} adminOnly={true} />
       <Route component={NotFound} />
     </Switch>
   );

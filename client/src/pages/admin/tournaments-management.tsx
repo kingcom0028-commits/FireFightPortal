@@ -60,10 +60,7 @@ export default function TournamentsManagement() {
   const [showCreateModal, setShowCreateModal] = useState(false);
   const [selectedTournament, setSelectedTournament] = useState<any>(null);
 
-  // Redirect non-admin users
-  if (user?.role !== "admin") {
-    return <Redirect to="/" />;
-  }
+  
 
   const { data: tournaments, isLoading } = useQuery({
     queryKey: ["/api/tournaments"],
