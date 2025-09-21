@@ -103,11 +103,8 @@ export default function UsersManagement() {
   const [roleFilter, setRoleFilter] = useState("all");
   const [selectedUser, setSelectedUser] = useState<any>(null);
 
-  
-
   const { data: adminStats } = useQuery({
     queryKey: ["/api/admin/stats"],
-    enabled: !!user && user.role === "admin",
   });
 
   const updateUserMutation = useMutation({

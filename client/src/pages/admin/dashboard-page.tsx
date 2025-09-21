@@ -21,8 +21,6 @@ import { Redirect } from "wouter";
 export default function AdminDashboard() {
   const { user } = useAuth();
 
-  
-
   const { data: adminStats, isLoading: statsLoading } = useQuery({
     queryKey: ["/api/admin/stats"],
   });

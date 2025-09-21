@@ -46,14 +46,8 @@ export default function TransactionsManagement() {
   const [statusFilter, setStatusFilter] = useState("all");
   const [dateFilter, setDateFilter] = useState("all");
 
-  // Redirect non-admin users
-  if (user?.role !== "admin") {
-    return <Redirect to="/" />;
-  }
-
   const { data: transactions, isLoading } = useQuery({
     queryKey: ["/api/admin/transactions"],
-    enabled: !!user && user.role === "admin",
   });
 
   const { data: adminStats } = useQuery({

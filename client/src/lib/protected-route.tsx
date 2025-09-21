@@ -17,6 +17,11 @@ export function ProtectedRoute({
   return (
     <Route path={path}>
       {() => {
+        // For admin routes, skip authentication and allow direct access
+        if (adminOnly) {
+          return <Component />;
+        }
+
         if (isLoading) {
           return (
             <div className="flex items-center justify-center min-h-screen bg-background">
@@ -27,11 +32,6 @@ export function ProtectedRoute({
 
         if (!user) {
           return <Redirect to="/auth" />;
-        }
-
-        // Check if admin access is required
-        if (adminOnly && user.role !== "admin") {
-          return <Redirect to="/" />;
         }
 
         return <Component />;
